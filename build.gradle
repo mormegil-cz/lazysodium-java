@@ -41,10 +41,10 @@ java {
 
 // Dependencies
 dependencies {
-    implementation 'net.java.dev.jna:jna:5.18.1'
+    implementation 'net.java.dev.jna:jna:5.19.1'
     implementation 'com.goterl:resource-loader:2.0.2'
     implementation 'org.slf4j:slf4j-api:1.7.36'
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.3'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
