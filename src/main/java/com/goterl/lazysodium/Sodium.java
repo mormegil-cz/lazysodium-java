@@ -232,6 +232,32 @@ public abstract class Sodium {
 
 
 
+    //// -------------------------------------------|
+    //// KEY ENCAPSULATION
+    //// -------------------------------------------|
+
+    public native int crypto_kem_seed_keypair(byte[] publicKey, byte[] secretKey, byte[] seed);
+
+    public native int crypto_kem_keypair(byte[] publicKey, byte[] secretKey);
+
+    public native int crypto_kem_enc(
+            byte[] cipherText,
+            byte[] sharedSecret,
+            byte[] publicKey
+    );
+
+    public native int crypto_kem_dec(
+            byte[] sharedSecret,
+            byte[] cipherText,
+            byte[] secretKey
+    );
+
+    public native int crypto_kem_xwing_enc_deterministic(
+            byte[] cipherText,
+            byte[] sharedSecret,
+            byte[] publicKey,
+            byte[] seed
+    );
 
 
 

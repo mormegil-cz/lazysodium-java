@@ -9,9 +9,37 @@
 package com.goterl.lazysodium;
 
 import com.goterl.lazysodium.exceptions.SodiumException;
-import com.goterl.lazysodium.interfaces.*;
+import com.goterl.lazysodium.interfaces.AEAD;
+import com.goterl.lazysodium.interfaces.Auth;
+import com.goterl.lazysodium.interfaces.Base;
+import com.goterl.lazysodium.interfaces.Box;
+import com.goterl.lazysodium.interfaces.DiffieHellman;
+import com.goterl.lazysodium.interfaces.GenericHash;
+import com.goterl.lazysodium.interfaces.Hash;
+import com.goterl.lazysodium.interfaces.Helpers;
+import com.goterl.lazysodium.interfaces.KeyDerivation;
+import com.goterl.lazysodium.interfaces.KeyEncapsulation;
+import com.goterl.lazysodium.interfaces.KeyExchange;
+import com.goterl.lazysodium.interfaces.MessageEncoder;
+import com.goterl.lazysodium.interfaces.Padding;
+import com.goterl.lazysodium.interfaces.PwHash;
+import com.goterl.lazysodium.interfaces.Random;
+import com.goterl.lazysodium.interfaces.Ristretto255;
 import com.goterl.lazysodium.interfaces.Ristretto255.RistrettoPoint;
-import com.goterl.lazysodium.utils.*;
+import com.goterl.lazysodium.interfaces.SecretBox;
+import com.goterl.lazysodium.interfaces.SecretStream;
+import com.goterl.lazysodium.interfaces.SecureMemory;
+import com.goterl.lazysodium.interfaces.ShortHash;
+import com.goterl.lazysodium.interfaces.Sign;
+import com.goterl.lazysodium.interfaces.Stream;
+import com.goterl.lazysodium.utils.BaseChecker;
+import com.goterl.lazysodium.utils.DetachedDecrypt;
+import com.goterl.lazysodium.utils.DetachedEncrypt;
+import com.goterl.lazysodium.utils.EncapsulatedKey;
+import com.goterl.lazysodium.utils.HexMessageEncoder;
+import com.goterl.lazysodium.utils.Key;
+import com.goterl.lazysodium.utils.KeyPair;
+import com.goterl.lazysodium.utils.SessionPair;
 import com.sun.jna.NativeLong;
 import com.sun.jna.Pointer;
 import com.sun.jna.ptr.IntByReference;
@@ -41,6 +69,7 @@ public abstract class LazySodium implements
         SecretBox.Native, SecretBox.Lazy,
         KeyExchange.Native, KeyExchange.Lazy,
         KeyDerivation.Native, KeyDerivation.Lazy,
+        KeyEncapsulation.Native, KeyEncapsulation.Lazy,
         DiffieHellman.Native, DiffieHellman.Lazy,
         Ristretto255.Native, Ristretto255.Lazy {
 
@@ -65,9 +94,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// HELPERS
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / HELPERS
+    /// / -------------------------------------------|
 
     @Override
     public int sodiumInit() {
@@ -173,9 +202,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// RANDOM
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / RANDOM
+    /// / -------------------------------------------|
 
     @Override
     public long randomBytesRandom() {
@@ -221,9 +250,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// PADDING
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / PADDING
+    /// / -------------------------------------------|
 
     @Override
     public boolean sodiumPad(IntByReference paddedBuffLen, Pointer buf, int unpaddedBufLen, int blockSize, int maxBufLen) {
@@ -236,9 +265,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// SECURE MEMORY
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / SECURE MEMORY
+    /// / -------------------------------------------|
 
     @Override
     public void sodiumMemZero(byte[] pnt, int len) {
@@ -293,9 +322,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// KDF KEYGEN
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / KDF KEYGEN
+    /// / -------------------------------------------|
 
     @Override
     public void cryptoKdfKeygen(byte[] masterKey) {
@@ -344,9 +373,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// KEY EXCHANGE
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / KEY EXCHANGE
+    /// / -------------------------------------------|
 
     @Override
     public boolean cryptoKxKeypair(byte[] publicKey, byte[] secretKey) {
@@ -460,9 +489,99 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// PASSWORD HASHING
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / KEY ENCAPSULATION
+    /// / -------------------------------------------|
+
+    @Override
+    public boolean cryptoKemSeedKeypair(byte[] publicKey, byte[] secretKey, byte[] seed) {
+        KeyEncapsulation.Checker.checkPublicKey(publicKey);
+        KeyEncapsulation.Checker.checkSecretKey(secretKey);
+        KeyEncapsulation.Checker.checkSeed(seed);
+        return successful(getSodium().crypto_kem_seed_keypair(publicKey, secretKey, seed));
+    }
+
+    @Override
+    public boolean cryptoKemKeypair(byte[] publicKey, byte[] secretKey) {
+        KeyEncapsulation.Checker.checkPublicKey(publicKey);
+        KeyEncapsulation.Checker.checkSecretKey(secretKey);
+        return successful(getSodium().crypto_kem_keypair(publicKey, secretKey));
+    }
+
+    @Override
+    public boolean cryptoKemEnc(byte[] cipherText, byte[] sharedSecret, byte[] publicKey) {
+        KeyEncapsulation.Checker.checkCipherText(cipherText);
+        KeyEncapsulation.Checker.checkPublicKey(publicKey);
+        KeyEncapsulation.Checker.checkSharedSecret(sharedSecret);
+        return successful(getSodium().crypto_kem_enc(cipherText, sharedSecret, publicKey));
+    }
+
+    @Override
+    public boolean cryptoKemDec(byte[] sharedSecret, byte[] cipherText, byte[] secretKey) {
+        KeyEncapsulation.Checker.checkSharedSecret(sharedSecret);
+        KeyEncapsulation.Checker.checkCipherText(cipherText);
+        KeyEncapsulation.Checker.checkSecretKey(secretKey);
+        return successful(getSodium().crypto_kem_dec(sharedSecret, cipherText, secretKey));
+    }
+
+    @Override
+    public boolean cryptoKemXWingEncDeterministic(byte[] cipherText, byte[] sharedSecret, byte[] publicKey, byte[] seed) {
+        KeyEncapsulation.Checker.checkCipherText(cipherText);
+        KeyEncapsulation.Checker.checkPublicKey(publicKey);
+        KeyEncapsulation.Checker.checkSharedSecret(sharedSecret);
+        KeyEncapsulation.Checker.checkXWingDeterministicSeed(seed);
+        return successful(getSodium().crypto_kem_xwing_enc_deterministic(cipherText, sharedSecret, publicKey, seed));
+    }
+
+    // Lazy functions
+
+    @Override
+    public KeyPair cryptoKemKeypair() throws SodiumException {
+        byte[] secretKey = new byte[KeyEncapsulation.SECRETKEYBYTES];
+        byte[] publicKey = new byte[KeyEncapsulation.PUBLICKEYBYTES];
+
+        if (!successful(getSodium().crypto_kem_keypair(publicKey, secretKey))) {
+            throw new SodiumException("Failed to generate keypair");
+        }
+
+        return new KeyPair(Key.fromBytes(publicKey), Key.fromBytes(secretKey));
+    }
+
+    @Override
+    public KeyPair cryptoKemKeypair(byte[] seed) throws SodiumException {
+        KeyEncapsulation.Checker.checkSeed(seed);
+        byte[] secretKey = new byte[KeyEncapsulation.SECRETKEYBYTES];
+        byte[] publicKey = new byte[KeyEncapsulation.PUBLICKEYBYTES];
+
+        if (!successful(getSodium().crypto_kem_seed_keypair(publicKey, secretKey, seed))) {
+            throw new SodiumException("Failed to generate keypair");
+        }
+
+        return new KeyPair(Key.fromBytes(publicKey), Key.fromBytes(secretKey));
+    }
+
+    @Override
+    public EncapsulatedKey cryptoKemEnc(Key publicKey) throws SodiumException {
+        byte[] cipherText = new byte[KeyEncapsulation.CIPHERTEXTBYTES];
+        byte[] sharedSecret = new byte[KeyEncapsulation.SHAREDSECRETBYTES];
+        if (!cryptoKemEnc(cipherText, sharedSecret, publicKey.getAsBytes())) {
+            throw new SodiumException("Failed to encapsulate");
+        }
+        return new EncapsulatedKey(Key.fromBytes(sharedSecret), cipherText);
+    }
+
+    @Override
+    public Key cryptoKemDec(byte[] cipherText, Key secretKey) throws SodiumException {
+        byte[] sharedSecret = new byte[KeyEncapsulation.SHAREDSECRETBYTES];
+        if (!cryptoKemDec(sharedSecret, cipherText, secretKey.getAsBytes())) {
+            throw new SodiumException("Failed to decapsulate");
+        }
+        return Key.fromBytes(sharedSecret);
+    }
+
+    /// / -------------------------------------------|
+    /// / PASSWORD HASHING
+    /// / -------------------------------------------|
 
     @Override
     public boolean cryptoPwHash(byte[] outputHash,
@@ -625,9 +744,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// HASH
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / HASH
+    /// / -------------------------------------------|
 
 
     @Override
@@ -740,9 +859,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// SECRET BOX
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / SECRET BOX
+    /// / -------------------------------------------|
 
     @Override
     public void cryptoSecretBoxKeygen(byte[] key) {
@@ -913,9 +1032,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// DIFFIE HELLMAN
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / DIFFIE HELLMAN
+    /// / -------------------------------------------|
 
     @Override
     public boolean cryptoScalarMultBase(byte[] publicKey, byte[] secretKey) {
@@ -947,9 +1066,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// CRYPTO BOX
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / CRYPTO BOX
+    /// / -------------------------------------------|
 
     @Override
     public boolean cryptoBoxKeypair(byte[] publicKey, byte[] secretKey) {
@@ -1365,9 +1484,9 @@ public abstract class LazySodium implements
         return str(message);
     }
 
-    //// -------------------------------------------|
-    //// CRYPTO SIGN
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / CRYPTO SIGN
+    /// / -------------------------------------------|
 
     @Override
     public boolean cryptoSignInit(Sign.StateCryptoSign state) {
@@ -1593,9 +1712,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// SECRET STREAM
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / SECRET STREAM
+    /// / -------------------------------------------|
 
     @Override
     public void cryptoSecretStreamKeygen(byte[] key) {
@@ -1805,9 +1924,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// STREAM
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / STREAM
+    /// / -------------------------------------------|
 
     @Override
     public void cryptoStreamChaCha20Keygen(byte[] key) {
@@ -2090,9 +2209,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// CRYPTO AUTH
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / CRYPTO AUTH
+    /// / -------------------------------------------|
 
     @Override
     public boolean cryptoAuth(byte[] tag, byte[] in, int inLen, byte[] key) {
@@ -2410,9 +2529,9 @@ public abstract class LazySodium implements
         return messageEncoder.encode(out);
     }
 
-    //// -------------------------------------------|
-    //// SHORT HASH
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / SHORT HASH
+    /// / -------------------------------------------|
 
     @Override
     public boolean cryptoShortHash(byte[] out, byte[] in, int inLen, byte[] key) {
@@ -2457,9 +2576,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// GENERIC HASH
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / GENERIC HASH
+    /// / -------------------------------------------|
 
     @Override
     public boolean cryptoGenericHash(byte[] out, int outLen, byte[] in, int inLen, byte[] key, int keyLen) {
@@ -2563,9 +2682,9 @@ public abstract class LazySodium implements
     }
 
 
-    //// -------------------------------------------|
-    //// AEAD
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / AEAD
+    /// / -------------------------------------------|
 
     @Override
     public void cryptoAeadChaCha20Poly1305Keygen(byte[] key) {
@@ -3241,9 +3360,9 @@ public abstract class LazySodium implements
         return decryptDetached(detachedEncrypt, additionalData, nPub, k, method);
     }
 
-    //// -------------------------------------------|
-    //// Ristretto255
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / Ristretto255
+    /// / -------------------------------------------|
 
     @Override
     public boolean cryptoCoreRistretto255IsValidPoint(byte[] point) {
@@ -3863,9 +3982,9 @@ public abstract class LazySodium implements
         return Ristretto255.bytesToScalar(result);
     }
 
-    //// -------------------------------------------|
-    //// CONVENIENCE
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / CONVENIENCE
+    /// / -------------------------------------------|
 
     @Override
     public <T> T res(int res, T object) {
@@ -3980,9 +4099,9 @@ public abstract class LazySodium implements
 
     // --
 
-    //// -------------------------------------------|
-    //// MAIN
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / MAIN
+    /// / -------------------------------------------|
     // --
     public static void main(String[] args) throws SodiumException {
 
