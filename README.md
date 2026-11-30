@@ -6,6 +6,8 @@ Lazysodium is a **complete** Java (JNA) wrapper over the [Libsodium](https://git
 
 Updated and improved fork by mormegil-cz.
 
+Libsodium version currently packaged with this wrapper: 1.0.22
+
 [![Checks](https://github.com/mormegil-cz/lazysodium-java/actions/workflows/primary.yml/badge.svg)](https://github.com/mormegil-cz/lazysodium-java/actions/workflows/primary.yml)
 ![Maven Central](https://img.shields.io/maven-central/v/cz.mormegil/lazysodium-java?color=%23fff&label=Maven%20Central)
 
