@@ -19,5 +19,5 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation "org.jetbrains.kotlin:kotlin-stdlib"
     implementation "net.java.dev.jna:jna:5.18.1"
-    implementation rootProject
+    implementation project(':')
 }
