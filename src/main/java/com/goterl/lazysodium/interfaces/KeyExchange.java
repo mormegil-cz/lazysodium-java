@@ -27,6 +27,7 @@ public interface KeyExchange {
 
         /**
          * Generate a public and a secret key.
+         *
          * @param publicKey Public key will be populated here of size {@link #PUBLICKEYBYTES}.
          * @param secretKey Secret key will be populated here of size {@link #SECRETKEYBYTES}.
          * @return True if generated successfully.
@@ -37,9 +38,10 @@ public interface KeyExchange {
          * Deterministically generate a public and secret key.
          * Store the seed somewhere if you want to generate these
          * keys again.
+         *
          * @param publicKey Public key will be populated here of size {@link #PUBLICKEYBYTES}.
          * @param secretKey Secret key will be populated here of size {@link #SECRETKEYBYTES}.
-         * @param seed A random seed of size {@link #SEEDBYTES}.
+         * @param seed      A random seed of size {@link #SEEDBYTES}.
          * @return True if generated successfully.
          */
         boolean cryptoKxSeedKeypair(byte[] publicKey, byte[] secretKey, byte[] seed);
@@ -48,12 +50,13 @@ public interface KeyExchange {
          * This function computes a pair of shared keys
          * (rx and tx) using the client's public key clientPk,
          * the client's secret key clientSk and the server's public key serverPk.
-         * @param rx Shared key 1 of size {@link #SESSIONKEYBYTES}. This
-         *           should be used as an encryption key
-         *           to SEND data to the server.
-         * @param tx Shared key 2 of size {@link #SESSIONKEYBYTES}. This
-         *           should be used as an encryption key to SEND
-         *           data to the client FROM the server.
+         *
+         * @param rx       Shared key 1 of size {@link #SESSIONKEYBYTES}. This
+         *                 should be used as an encryption key
+         *                 to SEND data to the server.
+         * @param tx       Shared key 2 of size {@link #SESSIONKEYBYTES}. This
+         *                 should be used as an encryption key to SEND
+         *                 data to the client FROM the server.
          * @param clientPk Client public key of size {@link #PUBLICKEYBYTES}.
          * @param clientSk Client secret key of size {@link #SECRETKEYBYTES}.
          * @param serverPk Server public key of size {@link #PUBLICKEYBYTES}.
@@ -71,12 +74,13 @@ public interface KeyExchange {
          * This function computes a pair of shared keys
          * (rx and tx) using the client's public key clientPk,
          * the server's secret key serverSk and the server's public key serverPk.
-         * @param rx Shared key 1 of size {@link #SESSIONKEYBYTES}. This
-         *           should be used as an encryption key
-         *           to SEND data to the client.
-         * @param tx Shared key 2 of size {@link #SESSIONKEYBYTES}. This
-         *           should be used as an encryption key to SEND
-         *           data to the client FROM the client.
+         *
+         * @param rx       Shared key 1 of size {@link #SESSIONKEYBYTES}. This
+         *                 should be used as an encryption key
+         *                 to SEND data to the client.
+         * @param tx       Shared key 2 of size {@link #SESSIONKEYBYTES}. This
+         *                 should be used as an encryption key to SEND
+         *                 data to the client FROM the client.
          * @param serverPk Server public key of size {@link #PUBLICKEYBYTES}.
          * @param serverSk Server secret key of size {@link #SECRETKEYBYTES}.
          * @param clientPk Client public key of size {@link #PUBLICKEYBYTES}.
@@ -95,6 +99,7 @@ public interface KeyExchange {
 
         /**
          * Generate a public and secret key.
+         *
          * @return A KeyPair containing a public and secret key.
          */
         KeyPair cryptoKxKeypair() throws SodiumException;
@@ -103,6 +108,7 @@ public interface KeyExchange {
          * Deterministically generate a public and secret key.
          * Store the seed somewhere if you want to generate these
          * keys again.
+         *
          * @param seed A random seed of size {@link #SEEDBYTES}.
          * @return The generated key pair.
          */
@@ -111,6 +117,7 @@ public interface KeyExchange {
         /**
          * Generate a client's session keys. This should
          * be performed on the client.
+         *
          * @param clientPk Client public key of size {@link #PUBLICKEYBYTES}.
          * @param clientSk Client secret key of size {@link #SECRETKEYBYTES}.
          * @param serverPk Server public key of size {@link #PUBLICKEYBYTES}.
@@ -127,27 +134,31 @@ public interface KeyExchange {
         /**
          * Generate a client's session keys. This should
          * be performed on the client.
+         *
          * @param clientKeyPair Provide the client's public and private key.
          * @param serverKeyPair Provide the server's public key only.
          * @return Session keys.
          * @throws SodiumException Not provided the correct keys, or generation
-         * of session keys failed.
-         * @deprecated Client should not have the whole server keypair including the secret key!
+         *                         of session keys failed.
+         * @deprecated Client should not have the whole server keypair including the secret key! Use {@link #cryptoKxClientSessionKeys(Key, Key, Key)} instead.
          */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        SessionPair cryptoKxClientSessionKeys(
+        default SessionPair cryptoKxClientSessionKeys(
                 KeyPair clientKeyPair,
                 KeyPair serverKeyPair
-        ) throws SodiumException;
+        ) throws SodiumException {
+            return cryptoKxClientSessionKeys(clientKeyPair.getPublicKey(), clientKeyPair.getSecretKey(), serverKeyPair.getPublicKey());
+        }
 
         /**
          * Generate a client's session keys. This should
          * be performed on the client.
-         * @param clientKeyPair Provide the client's public and private key.
+         *
+         * @param clientKeyPair   Provide the client's public and private key.
          * @param serverPublicKey Provide the server's public key.
          * @return Session keys.
          * @throws SodiumException Not provided the correct keys, or generation
-         * of session keys failed.
+         *                         of session keys failed.
          */
         SessionPair cryptoKxClientSessionKeys(
                 KeyPair clientKeyPair,
@@ -158,6 +169,7 @@ public interface KeyExchange {
          * Computes a pair of shared keys (server-side)
          * (rx and tx) using the client's public key clientPk,
          * the server's secret key serverSk and the server's public key serverPk.
+         *
          * @param serverPk Server public key of size {@link #PUBLICKEYBYTES}.
          * @param serverSk Server secret key of size {@link #SECRETKEYBYTES}.
          * @param clientPk Client public key of size {@link #PUBLICKEYBYTES}.
@@ -172,27 +184,31 @@ public interface KeyExchange {
         /**
          * Generate a server's session keys. This should
          * be performed on the server.
+         *
          * @param serverKeyPair Provide the server's public and private key.
          * @param clientKeyPair Provide the client's public key only.
          * @return Session keys.
          * @throws SodiumException Not provided the correct keys, or generation
-         * of session keys failed.
-         * @deprecated Client should not have the whole server keypair including the secret key!
+         *                         of session keys failed.
+         * @deprecated Client should not have the whole server keypair including the secret key! Use {@link #cryptoKxServerSessionKeys(Key, Key, Key)} instead.
          */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        SessionPair cryptoKxServerSessionKeys(
+        default SessionPair cryptoKxServerSessionKeys(
                 KeyPair serverKeyPair,
                 KeyPair clientKeyPair
-        ) throws SodiumException;
+        ) throws SodiumException {
+            return cryptoKxServerSessionKeys(serverKeyPair.getPublicKey(), serverKeyPair.getSecretKey(), clientKeyPair.getPublicKey());
+        }
 
         /**
          * Generate a server's session keys. This should
          * be performed on the server.
-         * @param serverKeyPair Provide the server's public and private key.
+         *
+         * @param serverKeyPair   Provide the server's public and private key.
          * @param clientPublicKey Provide the client's public key.
          * @return Session keys.
          * @throws SodiumException Not provided the correct keys, or generation
-         * of session keys failed.
+         *                         of session keys failed.
          */
         SessionPair cryptoKxServerSessionKeys(
                 KeyPair serverKeyPair,
@@ -202,7 +218,8 @@ public interface KeyExchange {
 
 
     final class Checker extends BaseChecker {
-        private Checker() {}
+        private Checker() {
+        }
 
         public static void checkPublicKey(byte[] key) {
             checkExpectedMemorySize("public key length", key.length, PUBLICKEYBYTES);

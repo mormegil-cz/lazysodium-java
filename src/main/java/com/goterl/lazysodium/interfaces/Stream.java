@@ -18,32 +18,32 @@ public interface Stream {
     // REGULAR CHACHA
 
     int CHACHA20_NONCEBYTES = 8,
-        CHACHA20_KEYBYTES = 32;
+            CHACHA20_KEYBYTES = 32;
     long CHACHA20_MESSAGEBYTES_MAX = Constants.SIZE_MAX;
 
 
     // IETF CHACHA
 
     int CHACHA20_IETF_NONCEBYTES = 12,
-        CHACHA20_IETF_KEYBYTES = 32;
+            CHACHA20_IETF_KEYBYTES = 32;
     long CHACHA20_IETF_MESSAGEBYTES_MAX = Constants.GB_256;
 
 
     // SALSA20
 
     int SALSA20_NONCEBYTES = 12,
-        SALSA20_KEYBYTES = 32;
+            SALSA20_KEYBYTES = 32;
     long SALSA20_MESSAGEBYTES_MAX = Constants.SIZE_MAX;
 
 
     // XSALSA20
 
     int XSALSA20_NONCEBYTES = 24,
-        XSALSA20_KEYBYTES = 32;
+            XSALSA20_KEYBYTES = 32;
     long XSALSA20_MESSAGEBYTES_MAX = Constants.SIZE_MAX;
 
     int NONCEBYTES = XSALSA20_NONCEBYTES,
-        KEYBYTES = XSALSA20_KEYBYTES;
+            KEYBYTES = XSALSA20_KEYBYTES;
     long MESSAGEBYTES_MAX = XSALSA20_MESSAGEBYTES_MAX;
 
 
@@ -85,17 +85,20 @@ public interface Stream {
 
         /**
          * Backward-compatible method name.
+         *
          * @deprecated Use {@link #cryptoStreamChaCha20XorIc(byte[], byte[], int, byte[], long, byte[])} instead.
          */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoStreamChacha20XorIc(
+        default boolean cryptoStreamChacha20XorIc(
                 byte[] cipher,
                 byte[] message,
                 int messageLen,
                 byte[] nonce,
                 long ic,
                 byte[] key
-        );
+        ) {
+            return cryptoStreamChaCha20XorIc(cipher, message, messageLen, nonce, ic, key);
+        }
 
         // IETF CHACHA
 
@@ -127,17 +130,20 @@ public interface Stream {
 
         /**
          * Backward-compatible method name.
+         *
          * @deprecated Use {@link #cryptoStreamChaCha20XorIc(byte[], byte[], int, byte[], long, byte[])} instead.
          */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoStreamChacha20IetfXorIc(
+        default boolean cryptoStreamChacha20IetfXorIc(
                 byte[] cipher,
                 byte[] message,
                 int messageLen,
                 byte[] nonce,
                 long ic,
                 byte[] key
-        );
+        ) {
+            return cryptoStreamChaCha20IetfXorIc(cipher, message, messageLen, nonce, ic, key);
+        }
 
         // Salsa20
 
@@ -198,13 +204,13 @@ public interface Stream {
     }
 
 
-
     interface Lazy {
 
         Key cryptoStreamKeygen(Method method);
 
         /**
          * Generate 20 bytes of keystream
+         *
          * @param nonce  Nonce
          * @param key    Key
          * @param method Stream cipher to use
@@ -212,11 +218,13 @@ public interface Stream {
          * @deprecated Use {@link #cryptoStream(int, byte[], Key, Method)} instead.
          */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        byte[] cryptoStream(
+        default byte[] cryptoStream(
                 byte[] nonce,
                 Key key,
                 Method method
-        );
+        ) {
+            return cryptoStream(20, nonce, key, method);
+        }
 
         byte[] cryptoStream(
                 int bytes,
@@ -259,7 +267,8 @@ public interface Stream {
 
 
     final class Checker extends BaseChecker {
-        private Checker() {}
+        private Checker() {
+        }
 
         public static void checkChaCha20Key(byte[] key) {
             checkExpectedMemorySize("key length", key.length, CHACHA20_KEYBYTES);

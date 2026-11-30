@@ -13,7 +13,7 @@ import com.goterl.lazysodium.LazySodium;
 
 public class DetachedEncrypt extends Detached {
 
-    byte[] cipher;
+    final byte[] cipher;
 
     public DetachedEncrypt(byte[] cipher, byte[] mac) {
         super(mac);

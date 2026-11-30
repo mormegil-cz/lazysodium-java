@@ -103,7 +103,7 @@ public interface AEAD {
          * @deprecated Use {@link #cryptoAeadChaCha20Poly1305Encrypt(byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead.
          */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadChaCha20Poly1305Encrypt(
+        default boolean cryptoAeadChaCha20Poly1305Encrypt(
                 byte[] cipher,
                 long[] cipherLen,
                 byte[] message,
@@ -113,7 +113,9 @@ public interface AEAD {
                 byte[] nSec,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadChaCha20Poly1305Encrypt(cipher, cipherLen, message, messageLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadChaCha20Poly1305Decrypt(
                 byte[] message,
@@ -126,8 +128,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadChaCha20Poly1305Decrypt(byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadChaCha20Poly1305Decrypt(
+        default boolean cryptoAeadChaCha20Poly1305Decrypt(
                 byte[] message,
                 long[] messageLen,
                 byte[] nSec,
@@ -137,7 +144,9 @@ public interface AEAD {
                 int additionalDataLen,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadChaCha20Poly1305Decrypt(message, messageLen, cipher, cipherLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadChaCha20Poly1305EncryptDetached(
                 byte[] cipher,
@@ -151,8 +160,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadChaCha20Poly1305EncryptDetached(byte[], byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadChaCha20Poly1305EncryptDetached(
+        default boolean cryptoAeadChaCha20Poly1305EncryptDetached(
                 byte[] cipher,
                 byte[] mac,
                 long[] macLenAddress,
@@ -163,7 +177,9 @@ public interface AEAD {
                 byte[] nSec,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadChaCha20Poly1305EncryptDetached(cipher, mac, macLenAddress, message, messageLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadChaCha20Poly1305DecryptDetached(
                 byte[] message,
@@ -176,8 +192,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadChaCha20Poly1305DecryptDetached(byte[], byte[], int, byte[], byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadChaCha20Poly1305DecryptDetached(
+        default boolean cryptoAeadChaCha20Poly1305DecryptDetached(
                 byte[] message,
                 byte[] nSec,
                 byte[] cipher,
@@ -187,7 +208,9 @@ public interface AEAD {
                 int additionalDataLen,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadChaCha20Poly1305DecryptDetached(message, cipher, cipherLen, mac, additionalData, additionalDataLen, nPub, key);
+        }
 
 
         // ietf
@@ -205,8 +228,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadChaCha20Poly1305IetfEncrypt(byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadChaCha20Poly1305IetfEncrypt(
+        default boolean cryptoAeadChaCha20Poly1305IetfEncrypt(
                 byte[] cipher,
                 long[] cipherLen,
                 byte[] message,
@@ -216,7 +244,9 @@ public interface AEAD {
                 byte[] nSec,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadChaCha20Poly1305IetfEncrypt(cipher, cipherLen, message, messageLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadChaCha20Poly1305IetfDecrypt(
                 byte[] message,
@@ -229,8 +259,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadChaCha20Poly1305IetfDecrypt(byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadChaCha20Poly1305IetfDecrypt(
+        default boolean cryptoAeadChaCha20Poly1305IetfDecrypt(
                 byte[] message,
                 long[] messageLen,
                 byte[] nSec,
@@ -240,7 +275,9 @@ public interface AEAD {
                 int additionalDataLen,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadChaCha20Poly1305IetfDecrypt(message, messageLen, cipher, cipherLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadChaCha20Poly1305IetfEncryptDetached(
                 byte[] cipher,
@@ -254,8 +291,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadChaCha20Poly1305IetfEncryptDetached(byte[], byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadChaCha20Poly1305IetfEncryptDetached(
+        default boolean cryptoAeadChaCha20Poly1305IetfEncryptDetached(
                 byte[] cipher,
                 byte[] mac,
                 long[] macLenAddress,
@@ -266,7 +308,9 @@ public interface AEAD {
                 byte[] nSec,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadChaCha20Poly1305IetfEncryptDetached(cipher, mac, macLenAddress, message, messageLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadChaCha20Poly1305IetfDecryptDetached(
                 byte[] message,
@@ -279,8 +323,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadChaCha20Poly1305IetfDecryptDetached(byte[], byte[], int, byte[], byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadChaCha20Poly1305IetfDecryptDetached(
+        default boolean cryptoAeadChaCha20Poly1305IetfDecryptDetached(
                 byte[] message,
                 byte[] nSec,
                 byte[] cipher,
@@ -290,7 +339,9 @@ public interface AEAD {
                 int additionalDataLen,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadChaCha20Poly1305IetfDecryptDetached(message, cipher, cipherLen, mac, additionalData, additionalDataLen, nPub, key);
+        }
 
 
         // xchacha
@@ -308,8 +359,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload.
+         *
+         * @deprecated Use {@link #cryptoAeadXChaCha20Poly1305IetfEncrypt(byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadXChaCha20Poly1305IetfEncrypt(
+        default boolean cryptoAeadXChaCha20Poly1305IetfEncrypt(
                 byte[] cipher,
                 long[] cipherLen,
                 byte[] message,
@@ -319,7 +375,9 @@ public interface AEAD {
                 byte[] nSec,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadXChaCha20Poly1305IetfEncrypt(cipher, cipherLen, message, messageLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadXChaCha20Poly1305IetfDecrypt(
                 byte[] message,
@@ -332,8 +390,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadXChaCha20Poly1305IetfDecrypt(byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadXChaCha20Poly1305IetfDecrypt(
+        default boolean cryptoAeadXChaCha20Poly1305IetfDecrypt(
                 byte[] message,
                 long[] messageLen,
                 byte[] nSec,
@@ -343,7 +406,9 @@ public interface AEAD {
                 int additionalDataLen,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadXChaCha20Poly1305IetfDecrypt(message, messageLen, cipher, cipherLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadXChaCha20Poly1305IetfEncryptDetached(
                 byte[] cipher,
@@ -357,8 +422,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadXChaCha20Poly1305IetfEncryptDetached(byte[], byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadXChaCha20Poly1305IetfEncryptDetached(
+        default boolean cryptoAeadXChaCha20Poly1305IetfEncryptDetached(
                 byte[] cipher,
                 byte[] mac,
                 long[] macLenAddress,
@@ -369,7 +439,9 @@ public interface AEAD {
                 byte[] nSec,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadXChaCha20Poly1305IetfEncryptDetached(cipher, mac, macLenAddress, message, messageLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadXChaCha20Poly1305IetfDecryptDetached(
                 byte[] message,
@@ -382,8 +454,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadXChaCha20Poly1305IetfDecryptDetached(byte[], byte[], int, byte[], byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadXChaCha20Poly1305IetfDecryptDetached(
+        default boolean cryptoAeadXChaCha20Poly1305IetfDecryptDetached(
                 byte[] message,
                 byte[] nSec,
                 byte[] cipher,
@@ -393,7 +470,9 @@ public interface AEAD {
                 int additionalDataLen,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadXChaCha20Poly1305IetfDecryptDetached(message, cipher, cipherLen, mac, additionalData, additionalDataLen, nPub, key);
+        }
 
 
         // AES
@@ -411,8 +490,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadAES256GCMEncrypt(byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadAES256GCMEncrypt(
+        default boolean cryptoAeadAES256GCMEncrypt(
                 byte[] cipher,
                 long[] cipherLen,
                 byte[] message,
@@ -422,7 +506,9 @@ public interface AEAD {
                 byte[] nSec,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadAES256GCMEncrypt(cipher, cipherLen, message, messageLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadAES256GCMDecrypt(
                 byte[] message,
@@ -435,8 +521,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadAES256GCMDecrypt(byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadAES256GCMDecrypt(
+        default boolean cryptoAeadAES256GCMDecrypt(
                 byte[] message,
                 long[] messageLen,
                 byte[] nSec,
@@ -446,7 +537,9 @@ public interface AEAD {
                 int additionalDataLen,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadAES256GCMDecrypt(message, messageLen, cipher, cipherLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadAES256GCMEncryptDetached(
                 byte[] cipher,
@@ -460,8 +553,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadAES256GCMEncryptDetached(byte[], byte[], long[], byte[], int, byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadAES256GCMEncryptDetached(
+        default boolean cryptoAeadAES256GCMEncryptDetached(
                 byte[] cipher,
                 byte[] mac,
                 long[] macLenAddress,
@@ -472,7 +570,9 @@ public interface AEAD {
                 byte[] nSec,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadAES256GCMEncryptDetached(cipher, mac, macLenAddress, message, messageLen, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadAES256GCMDecryptDetached(
                 byte[] message,
@@ -485,8 +585,13 @@ public interface AEAD {
                 byte[] key
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Use {@link #cryptoAeadAES256GCMDecryptDetached(byte[], byte[], int, byte[], byte[], int, byte[], byte[])} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        boolean cryptoAeadAES256GCMDecryptDetached(
+        default boolean cryptoAeadAES256GCMDecryptDetached(
                 byte[] message,
                 byte[] nSec,
                 byte[] cipher,
@@ -496,7 +601,9 @@ public interface AEAD {
                 int additionalDataLen,
                 byte[] nPub,
                 byte[] key
-        );
+        ) {
+            return cryptoAeadAES256GCMDecryptDetached(message, cipher, cipherLen, mac, additionalData, additionalDataLen, nPub, key);
+        }
 
         boolean cryptoAeadAES256GCMIsAvailable();
 
@@ -513,15 +620,22 @@ public interface AEAD {
                        Key k,
                        AEAD.Method method);
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Encryption process should not have access to the secret key! Use {@link #encrypt(String, String, byte[], Key, AEAD.Method)} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        String encrypt(
+        default String encrypt(
                 String m,
                 String additionalData,
                 byte[] nSec,
                 byte[] nPub,
                 Key k,
                 Method method
-        );
+        ) {
+            return encrypt(m, additionalData, nPub, k, method);
+        }
 
         String decrypt(
                 String cipher,
@@ -531,15 +645,22 @@ public interface AEAD {
                 AEAD.Method method
         ) throws AEADBadTagException;
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Decryption process should not have access to the secret key! Use {@link #decrypt(String, String, byte[], Key, AEAD.Method)} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        String decrypt(
+        default String decrypt(
                 String cipher,
                 String additionalData,
                 byte[] nSec,
                 byte[] nPub,
                 Key k,
                 Method method
-        ) throws AEADBadTagException;
+        ) throws AEADBadTagException {
+            return decrypt(cipher, additionalData, nPub, k, method);
+        }
 
         DetachedEncrypt encryptDetached(
                 String m,
@@ -549,15 +670,22 @@ public interface AEAD {
                 Method method
         );
 
+        /**
+         * Deprecated overload
+         *
+         * @deprecated Encryption process should not have access to the secret key! Use {@link #encryptDetached(String, String, byte[], Key, AEAD.Method)} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        DetachedEncrypt encryptDetached(
+        default DetachedEncrypt encryptDetached(
                 String m,
                 String additionalData,
                 byte[] nSec,
                 byte[] nPub,
                 Key k,
                 Method method
-        );
+        ) {
+            return encryptDetached(m, additionalData, nPub, k, method);
+        }
 
         DetachedDecrypt decryptDetached(
                 DetachedEncrypt detachedEncrypt,
@@ -567,15 +695,22 @@ public interface AEAD {
                 Method method
         ) throws AEADBadTagException;
 
+        /**
+         * Deprecated overload.
+         *
+         * @deprecated Decryption should not have access to the secret key! Use {@link #decryptDetached(DetachedEncrypt, String, byte[], Key, Method)} instead
+         */
         @Deprecated(forRemoval = true, since = "6.0.0")
-        DetachedDecrypt decryptDetached(
+        default DetachedDecrypt decryptDetached(
                 DetachedEncrypt detachedEncrypt,
                 String additionalData,
                 byte[] nSec,
                 byte[] nPub,
                 Key k,
                 Method method
-        ) throws AEADBadTagException;
+        ) throws AEADBadTagException {
+            return decryptDetached(detachedEncrypt, additionalData, nPub, k, method);
+        }
 
 
         // TODO: AES256-GCM with precomputation <https://doc.libsodium.org/secret-key_cryptography/aead/aes-256-gcm/aes-gcm_with_precomputation>

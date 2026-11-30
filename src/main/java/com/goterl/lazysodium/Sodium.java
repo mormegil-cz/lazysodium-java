@@ -22,7 +22,7 @@ public abstract class Sodium {
      * @deprecated Use {@link com.goterl.lazysodium.utils.Base64FacadeHolder#getBase64Facade()} instead.
      */
     @SuppressWarnings("DeprecatedIsStillUsed")
-    @Deprecated(forRemoval = true)
+    @Deprecated(forRemoval = true, since = "6.0.0")
     public static Base64Facade base64Facade;
 
     protected Sodium() {
@@ -37,6 +37,8 @@ public abstract class Sodium {
     /**
      * Temporary internal method. Do not use.
      */
+    @SuppressWarnings("DeprecatedIsStillUsed")
+    @Deprecated(forRemoval = true, since = "6.0.0")
     protected static void setBase64Facade(Base64Facade base64Facade) {
         Sodium.base64Facade = base64Facade;
     }

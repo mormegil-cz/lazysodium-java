@@ -31,12 +31,14 @@ public class SodiumJava extends Sodium {
      *                    is loaded, and in which order
      * @see LibraryLoader.Mode
      */
+    @SuppressWarnings("removal")
     public SodiumJava(LibraryLoader.Mode loadingMode) {
         new LibraryLoader(getClassesToRegister()).loadLibrary(loadingMode, "sodium");
         setBase64Facade(new Base64Java());
         onRegistered();
     }
 
+    @SuppressWarnings("removal")
     public SodiumJava(String absolutePath) {
         new LibraryLoader(getClassesToRegister()).loadAbsolutePath(absolutePath);
         setBase64Facade(new Base64Java());
