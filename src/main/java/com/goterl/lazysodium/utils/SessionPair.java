@@ -11,8 +11,8 @@ package com.goterl.lazysodium.utils;
 import com.goterl.lazysodium.LazySodium;
 
 public class SessionPair {
-    private byte[] rx;
-    private byte[] tx;
+    private final byte[] rx;
+    private final byte[] tx;
 
     public SessionPair(byte[] rx, byte[] tx) {
         this.rx = rx;
@@ -21,7 +21,7 @@ public class SessionPair {
 
     public SessionPair(String rx, String tx) {
         this.rx = LazySodium.toBin(rx);
-        this.tx =  LazySodium.toBin(tx);
+        this.tx = LazySodium.toBin(tx);
     }
 
     public byte[] getRx() {

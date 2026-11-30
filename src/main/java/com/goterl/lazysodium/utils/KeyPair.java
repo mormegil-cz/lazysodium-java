@@ -9,9 +9,11 @@
 package com.goterl.lazysodium.utils;
 
 
+import java.util.Objects;
+
 public class KeyPair {
-    private Key secretKey;
-    private Key publicKey;
+    private final Key secretKey;
+    private final Key publicKey;
 
     public KeyPair(Key publicKey, Key secretKey) {
         this.publicKey = publicKey;
@@ -32,5 +34,10 @@ public class KeyPair {
         KeyPair other = (KeyPair) obj;
         return other.getSecretKey().equals(getSecretKey())
                 && other.getPublicKey().equals(getPublicKey());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(secretKey, publicKey);
     }
 }

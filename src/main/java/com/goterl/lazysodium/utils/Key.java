@@ -14,7 +14,7 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
 public class Key {
-    private byte[] key;
+    private final byte[] key;
 
     private Key(byte[] key) {
         this.key = key;
@@ -114,5 +114,10 @@ public class Key {
         if (!(obj instanceof Key)) return false;
         Key other = (Key) obj;
         return other.getAsHexString().equalsIgnoreCase(getAsHexString());
+    }
+
+    @Override
+    public int hashCode() {
+        return getAsHexString().hashCode();
     }
 }
