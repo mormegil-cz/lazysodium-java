@@ -8,7 +8,11 @@
 
 package com.goterl.lazysodium;
 
-import com.goterl.lazysodium.interfaces.*;
+import com.goterl.lazysodium.interfaces.AEAD;
+import com.goterl.lazysodium.interfaces.Auth;
+import com.goterl.lazysodium.interfaces.Hash;
+import com.goterl.lazysodium.interfaces.SecretStream;
+import com.goterl.lazysodium.interfaces.Sign;
 import com.goterl.lazysodium.utils.Base64Facade;
 import com.sun.jna.NativeLong;
 import com.sun.jna.Pointer;
@@ -89,6 +93,9 @@ public abstract class Sodium {
                                         Pointer b64End,
                                         int variant);
 
+    public native int sodium_ip2bin(byte[] bin, byte[] ip, int ipLen);
+
+    public native String sodium_bin2ip(byte[] ip, int ipMaxLen, byte[] bin);
 
 
 

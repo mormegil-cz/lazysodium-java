@@ -201,6 +201,37 @@ public abstract class LazySodium implements
         throw new IllegalArgumentException("Illegal hexadecimal character " + (byte) (c));
     }
 
+    @Override
+    public boolean sodiumIP2Bin(String ip, byte[] bin) {
+        BaseChecker.requireNonNull("ip", ip);
+        BaseChecker.checkExpectedMemorySize("bin", bin.length, 16);
+        final byte[] ipBytes = ip.getBytes(StandardCharsets.UTF_8);
+        return successful(getSodium().sodium_ip2bin(bin, ipBytes, ipBytes.length));
+    }
+
+    @Override
+    public byte[] sodiumIP2Bin(String ip) throws SodiumException {
+        final byte[] bin = new byte[16];
+        if (!sodiumIP2Bin(ip, bin)) {
+            throw new SodiumException("IP address could not be converted");
+        }
+        return bin;
+    }
+
+    @Override
+    public String sodiumBin2IP(byte[] bin) throws SodiumException {
+        BaseChecker.checkExpectedMemorySize("bin", bin.length, 16);
+        boolean isIPv4 = bin[11] == (byte) 0xFF && bin[12] == (byte) 0xFF;
+        for (int i = 0; isIPv4 && i < 10; i++) {
+            isIPv4 = bin[i] == 0;
+        }
+        final byte[] buffer = new byte[isIPv4 ? 16 : 46];
+        final String result = getSodium().sodium_bin2ip(buffer, buffer.length, bin);
+        if (result == null) {
+            throw new SodiumException("IP address could not be converted");
+        }
+        return decodeAsciiz(buffer);
+    }
 
     /// / -------------------------------------------|
     /// / RANDOM

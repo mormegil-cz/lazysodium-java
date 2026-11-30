@@ -91,8 +91,8 @@ public class BaseChecker {
         }
     }
 
-    public static void requireNonNull(String name, Object state) {
-        if (state == null) {
+    public static void requireNonNull(String name, Object obj) {
+        if (obj == null) {
             throw new IllegalArgumentException("Provided " + name + " must not be null");
         }
     }

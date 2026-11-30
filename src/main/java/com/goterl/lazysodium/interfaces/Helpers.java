@@ -9,6 +9,8 @@
 package com.goterl.lazysodium.interfaces;
 
 
+import com.goterl.lazysodium.exceptions.SodiumException;
+
 public interface Helpers {
 
     interface Native {
@@ -18,6 +20,14 @@ public interface Helpers {
         int sodiumVersionMajor();
         int sodiumVersionMinor();
         boolean sodiumLibraryMinimal();
+
+        /**
+         * Convert an IP address to a binary representation.
+         * @param ip The IP address to convert.
+         * @param bin 16-byte array to store the IP address in.
+         * @return True if the conversion was successful.
+         */
+        boolean sodiumIP2Bin(String ip, byte[] bin);
     }
 
     interface Lazy {
@@ -39,6 +49,20 @@ public interface Helpers {
          */
         byte[] sodiumHex2Bin(String hex);
 
+        /**
+         * Convert an IP address to a binary representation.
+         * @param ip The IP address to convert.
+         * @throws SodiumException If the IP address is invalid and cannot be converted.
+         */
+        byte[] sodiumIP2Bin(String ip) throws SodiumException;
+
+        /**
+         * Convert a binary representation of an IP address to a string.
+         * @param bin The binary representation of the IP address.
+         * @return The IP address as a string.
+         * @throws SodiumException If the IP address could not be converted.
+         */
+        String sodiumBin2IP(byte[] bin) throws SodiumException;
 
     }
 
