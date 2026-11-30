@@ -1,3 +1,9 @@
+import org.cyclonedx.Version
+import org.cyclonedx.generators.BomGeneratorFactory
+import org.cyclonedx.gradle.CyclonedxDirectTask
+import org.cyclonedx.model.*
+import org.cyclonedx.model.component.evidence.Occurrence
+import org.cyclonedx.parsers.JsonParser
 
 /*
  * Copyright (c) Terl Tech Ltd • 14/06/19 17:54 • goterl.com
@@ -7,20 +13,22 @@
  * file, you can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+
 plugins {
     id 'java-library'
     id 'signing'
     id 'com.vanniktech.maven.publish' version '0.34.0'
     id 'biz.aQute.bnd.builder'
+    id 'org.cyclonedx.bom' version '3.6.1'
 }
 
 def mavenProps = [
-    artifactId: "lazysodium-java",
-    groupId: "cz.mormegil",
-    version: '6.2.1-SNAPSHOT',
-    description: "Lazysodium (Java) makes it effortless for Java " +
-        "developers to get started with Libsodium's cryptography. " +
-        "(fork of the original library)"
+        artifactId : "lazysodium-java",
+        groupId    : "cz.mormegil",
+        version    : '6.2.1-SNAPSHOT',
+        description: "Lazysodium (Java) makes it effortless for Java " +
+                "developers to get started with Libsodium's cryptography. " +
+                "(fork of the original library)"
 ]
 
 repositories {
@@ -39,13 +47,97 @@ java {
     }
 }
 
-// Dependencies
+// --- Dependencies
+
+def libsodiumNativeVersion = '1.0.22'
+
+configurations.configureEach {
+    resolutionStrategy {
+        // try to force SLF4J to stay on 1.x, not inherit 2.x API from transitive dependencies
+        force 'org.slf4j:slf4j-api:1.7.36'
+    }
+}
+
 dependencies {
     implementation 'net.java.dev.jna:jna:5.19.1'
     implementation 'com.goterl:resource-loader:2.0.2'
     implementation 'org.slf4j:slf4j-api:1.7.36'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.14.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// --- SBOM: include enriched SBOM (including the native library specification)
+
+tasks.cyclonedxDirectBom {
+    xmlOutput = null
+
+    def license = new License()
+    license.name = 'MPL-2.0'
+    license.url = 'https://mozilla.org/MPL/2.0/'
+
+    def licenses = new LicenseChoice()
+    licenses.addLicense(license)
+
+    licenseChoice = licenses
+}
+
+def enrichedSbom = layout.buildDirectory.file("sbom/${project.name}.cdx.json")
+
+def enrichSbom = tasks.register('enrichSbom') {
+    def input = tasks.named('cyclonedxDirectBom', CyclonedxDirectTask).flatMap { it.jsonOutput }
+    def output = enrichedSbom
+    inputs.file(input)
+    outputs.file(output)
+
+    doLast {
+        def bom = new JsonParser().parse(input.get().asFile)
+        def rootRef = bom.metadata.component.bomRef
+
+        def libsodiumNative = new Component()
+        def evidence = new Evidence()
+        def licenses = new LicenseChoice()
+        def externalReference = new ExternalReference()
+        libsodiumNative.type = Component.Type.LIBRARY
+        libsodiumNative.bomRef = "native:libsodium@${libsodiumNativeVersion}"
+        libsodiumNative.name = 'libsodium'
+        libsodiumNative.version = libsodiumNativeVersion
+        libsodiumNative.purl = "pkg:generic/libsodium@${libsodiumNativeVersion}"
+        libsodiumNative.cpe = "cpe:2.3:a:libsodium:libsodium:${libsodiumNativeVersion}:*:*:*:*:*:*:*"
+        libsodiumNative.licenses = licenses
+        def license = new License()
+        license.name = 'ISC'
+        license.url = 'https://www.isc.org/licenses/'
+        licenses.addLicense(license)
+        libsodiumNative.evidence = evidence
+        ['arm64/libsodium.so', 'armv6/libsodium.so', 'linux/libsodium.so', 'linux64/libsodium.so', 'mac/aarch64/libsodium.dylib', 'mac/intel/libsodium.dylib', 'windows/libsodium.dll', 'windows64/libsodium.dll'].each {
+            def occurrence = new Occurrence()
+            occurrence.location = it
+            libsodiumNative.evidence.addOccurrence(occurrence)
+        }
+        externalReference.type = ExternalReference.Type.VCS
+        externalReference.url = 'https://github.com/jedisct1/libsodium'
+        libsodiumNative.externalReferences = [externalReference]
+        bom.addComponent(libsodiumNative)
+
+        // Add the edge to the dependency graph as well, not just the component list
+        def rootDep = bom.dependencies?.find { it.ref == rootRef }
+        if (rootDep == null) {
+            rootDep = new Dependency(rootRef)
+            bom.addDependency(rootDep)
+        }
+        rootDep.addDependency(new Dependency(libsodiumNative.bomRef))
+
+        def outFile = output.get().asFile
+        outFile.parentFile.mkdirs()
+        outFile.text = BomGeneratorFactory.createJson(Version.VERSION_16, bom).toJsonString()
+    }
+}
+
+// Embed the SBOM in the JAR under META-INF/sbom/
+tasks.named('processResources') {
+    from(enrichSbom) {
+        into 'META-INF/sbom'
+    }
 }
 
 signing {
@@ -69,7 +161,7 @@ void loadProps() {
 loadProps()
 
 mavenPublishing {
-    publishToMavenCentral()
+    publishToMavenCentral(false)
     signAllPublications()
 
     coordinates(mavenProps.groupId, mavenProps.artifactId, mavenProps.version)
@@ -81,7 +173,7 @@ mavenPublishing {
         licenses {
             license {
                 name = 'Mozilla Public License, Version 2.0'
-                url = 'https://www.mozilla.org/MPL/2.0/index.txt'
+                url = 'https://mozilla.org/MPL/2.0/'
                 distribution = 'repo'
             }
         }
