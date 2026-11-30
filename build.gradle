@@ -4,6 +4,7 @@ import org.cyclonedx.gradle.CyclonedxDirectTask
 import org.cyclonedx.model.*
 import org.cyclonedx.model.component.evidence.Occurrence
 import org.cyclonedx.parsers.JsonParser
+import com.vanniktech.maven.publish.DeploymentValidation
 
 /*
  * Copyright (c) Terl Tech Ltd • 14/06/19 17:54 • goterl.com
@@ -17,7 +18,7 @@ import org.cyclonedx.parsers.JsonParser
 plugins {
     id 'java-library'
     id 'signing'
-    id 'com.vanniktech.maven.publish' version '0.34.0'
+    id 'com.vanniktech.maven.publish' version '0.37.0'
     id 'biz.aQute.bnd.builder'
     id 'org.cyclonedx.bom' version '3.6.1'
 }
@@ -161,7 +162,7 @@ void loadProps() {
 loadProps()
 
 mavenPublishing {
-    publishToMavenCentral(false)
+    publishToMavenCentral(false, DeploymentValidation.NONE)
     signAllPublications()
 
     coordinates(mavenProps.groupId, mavenProps.artifactId, mavenProps.version)
