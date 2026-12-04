@@ -17,6 +17,7 @@ import com.goterl.lazysodium.interfaces.DiffieHellman;
 import com.goterl.lazysodium.interfaces.GenericHash;
 import com.goterl.lazysodium.interfaces.Hash;
 import com.goterl.lazysodium.interfaces.Helpers;
+import com.goterl.lazysodium.interfaces.IPCrypt;
 import com.goterl.lazysodium.interfaces.KeyDerivation;
 import com.goterl.lazysodium.interfaces.KeyEncapsulation;
 import com.goterl.lazysodium.interfaces.KeyExchange;
@@ -71,6 +72,7 @@ public abstract class LazySodium implements
         KeyDerivation.Native, KeyDerivation.Lazy,
         KeyEncapsulation.Native, KeyEncapsulation.Lazy,
         DiffieHellman.Native, DiffieHellman.Lazy,
+        IPCrypt.Native, IPCrypt.Lazy,
         Ristretto255.Native, Ristretto255.Lazy {
 
     protected final Charset charset;
@@ -3215,6 +3217,188 @@ public abstract class LazySodium implements
                 throw new IllegalArgumentException("Unsupported AEAD method: " + method);
         }
     }
+
+    /// / -------------------------------------------|
+    /// / IPCrypt
+    /// / -------------------------------------------|
+
+    @Override
+    public void cryptoIPCryptKeygen(byte[] key) {
+        IPCrypt.Checker.checkKey(key);
+        getSodium().crypto_ipcrypt_keygen(key);
+    }
+
+    @Override
+    public void cryptoIPCryptNDKeygen(byte[] key) {
+        IPCrypt.Checker.checkNDKey(key);
+        getSodium().crypto_ipcrypt_nd_keygen(key);
+    }
+
+    @Override
+    public void cryptoIPCryptNDXKeygen(byte[] key) {
+        IPCrypt.Checker.checkNDXKey(key);
+        getSodium().crypto_ipcrypt_ndx_keygen(key);
+
+    }
+
+    @Override
+    public void cryptoIPCryptPFXKeygen(byte[] key) {
+        IPCrypt.Checker.checkPFXKey(key);
+        getSodium().crypto_ipcrypt_pfx_keygen(key);
+    }
+
+    @Override
+    public void cryptoIPCryptEncrypt(byte[] out, byte[] in, byte[] key) {
+        IPCrypt.Checker.checkBytes(out);
+        IPCrypt.Checker.checkBytes(in);
+        IPCrypt.Checker.checkKey(key);
+        getSodium().crypto_ipcrypt_encrypt(out, in, key);
+    }
+
+    @Override
+    public void cryptoIPCryptDecrypt(byte[] out, byte[] in, byte[] key) {
+        IPCrypt.Checker.checkBytes(out);
+        IPCrypt.Checker.checkBytes(in);
+        IPCrypt.Checker.checkKey(key);
+        getSodium().crypto_ipcrypt_decrypt(out, in, key);
+    }
+
+    @Override
+    public void cryptoIPCryptNDEncrypt(byte[] out, byte[] in, byte[] tweak, byte[] key) {
+        IPCrypt.Checker.checkNDOutput(out);
+        IPCrypt.Checker.checkNDInput(in);
+        IPCrypt.Checker.checkNDTweak(tweak);
+        IPCrypt.Checker.checkNDKey(key);
+        getSodium().crypto_ipcrypt_nd_encrypt(out, in, tweak, key);
+    }
+
+    @Override
+    public void cryptoIPCryptNDDecrypt(byte[] out, byte[] in, byte[] key) {
+        IPCrypt.Checker.checkNDInput(out);
+        IPCrypt.Checker.checkNDOutput(in);
+        IPCrypt.Checker.checkNDKey(key);
+        getSodium().crypto_ipcrypt_nd_decrypt(out, in, key);
+    }
+
+    @Override
+    public void cryptoIPCryptNDXEncrypt(byte[] out, byte[] in, byte[] tweak, byte[] key) {
+        IPCrypt.Checker.checkNDXOutput(out);
+        IPCrypt.Checker.checkNDXInput(in);
+        IPCrypt.Checker.checkNDXTweak(tweak);
+        IPCrypt.Checker.checkNDXKey(key);
+        getSodium().crypto_ipcrypt_ndx_encrypt(out, in, tweak, key);
+    }
+
+    @Override
+    public void cryptoIPCryptNDXDecrypt(byte[] out, byte[] in, byte[] key) {
+        IPCrypt.Checker.checkNDXInput(out);
+        IPCrypt.Checker.checkNDXOutput(in);
+        IPCrypt.Checker.checkNDXKey(key);
+        getSodium().crypto_ipcrypt_ndx_decrypt(out, in, key);
+    }
+
+    @Override
+    public void cryptoIPCryptPFXEncrypt(byte[] out, byte[] in, byte[] key) {
+        IPCrypt.Checker.checkPFXBytes(out);
+        IPCrypt.Checker.checkPFXBytes(in);
+        IPCrypt.Checker.checkPFXKey(key);
+        getSodium().crypto_ipcrypt_pfx_encrypt(out, in, key);
+    }
+
+    @Override
+    public void cryptoIPCryptPFXDecrypt(byte[] out, byte[] in, byte[] key) {
+        IPCrypt.Checker.checkPFXBytes(out);
+        IPCrypt.Checker.checkPFXBytes(in);
+        IPCrypt.Checker.checkPFXKey(key);
+        getSodium().crypto_ipcrypt_pfx_decrypt(out, in, key);
+    }
+
+    // Lazy functions
+
+    @Override
+    public Key cryptoIPCryptKeygen() {
+        final byte[] key = new byte[IPCrypt.KEYBYTES];
+        cryptoIPCryptKeygen(key);
+        return Key.fromBytes(key);
+    }
+
+    @Override
+    public Key cryptoIPCryptNDKeygen() {
+        final byte[] key = new byte[IPCrypt.ND_KEYBYTES];
+        cryptoIPCryptNDKeygen(key);
+        return Key.fromBytes(key);
+    }
+
+    @Override
+    public Key cryptoIPCryptNDXKeygen() {
+        final byte[] key = new byte[IPCrypt.NDX_KEYBYTES];
+        cryptoIPCryptNDXKeygen(key);
+        return Key.fromBytes(key);
+    }
+
+    @Override
+    public Key cryptoIPCryptPFXKeygen() {
+        final byte[] key = new byte[IPCrypt.PFX_KEYBYTES];
+        cryptoIPCryptPFXKeygen(key);
+        return Key.fromBytes(key);
+    }
+
+    @Override
+    public byte[] cryptoIPCryptEncrypt(byte[] in, Key key) {
+        final byte[] out = new byte[IPCrypt.BYTES];
+        cryptoIPCryptEncrypt(out, in, key.getAsBytes());
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoIPCryptDecrypt(byte[] in, Key key) {
+        final byte[] out = new byte[IPCrypt.BYTES];
+        cryptoIPCryptDecrypt(out, in, key.getAsBytes());
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoIPCryptNDEncrypt(byte[] in, byte[] tweak, Key key) {
+        final byte[] out = new byte[IPCrypt.ND_OUTPUTBYTES];
+        cryptoIPCryptNDEncrypt(out, in, tweak, key.getAsBytes());
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoIPCryptNDDecrypt(byte[] in, Key key) {
+        final byte[] out = new byte[IPCrypt.ND_INPUTBYTES];
+        cryptoIPCryptNDDecrypt(out, in, key.getAsBytes());
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoIPCryptNDXEncrypt(byte[] in, byte[] tweak, Key key) {
+        final byte[] out = new byte[IPCrypt.NDX_OUTPUTBYTES];
+        cryptoIPCryptNDXEncrypt(out, in, tweak, key.getAsBytes());
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoIPCryptNDXDecrypt(byte[] in, Key key) {
+        final byte[] out = new byte[IPCrypt.NDX_INPUTBYTES];
+        cryptoIPCryptNDXDecrypt(out, in, key.getAsBytes());
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoIPCryptPFXEncrypt(byte[] in, Key key) {
+        final byte[] out = new byte[IPCrypt.PFX_BYTES];
+        cryptoIPCryptPFXEncrypt(out, in, key.getAsBytes());
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoIPCryptPFXDecrypt(byte[] in, Key key) {
+        final byte[] out = new byte[IPCrypt.PFX_BYTES];
+        cryptoIPCryptPFXDecrypt(out, in, key.getAsBytes());
+        return out;
+    }
+
 
     /// / -------------------------------------------|
     /// / Ristretto255

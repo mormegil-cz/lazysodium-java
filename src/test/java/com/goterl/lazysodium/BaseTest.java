@@ -27,6 +27,15 @@ public class BaseTest {
         return zeroes;
     }
 
+    protected static boolean allZeroes(byte[] buff) {
+        for (byte b : buff) {
+            if (b != 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     @BeforeAll
     public void doBeforeEverything() {
         lazySodium = SodiumHolder.lazySodium;

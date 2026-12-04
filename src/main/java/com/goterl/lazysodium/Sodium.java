@@ -47,24 +47,33 @@ public abstract class Sodium {
         Sodium.base64Facade = base64Facade;
     }
 
-    //// -------------------------------------------|
-    //// HELPERS
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / HELPERS
+    /// / -------------------------------------------|
 
 
     public native int sodium_init();
 
     public native String sodium_version_string();
+
     public native int sodium_library_version_major();
+
     public native int sodium_library_version_minor();
+
     public native boolean sodium_library_minimal();
 
     public native void sodium_increment(byte[] n, int nLen);
+
     public native void sodium_add(byte[] a, byte[] b, int len);
+
     public native int sodium_is_zero(byte[] n, int nLen);
+
     public native void sodium_stackzero(int len);
+
     public native int sodium_memcmp(byte[] b1, byte[] b2, int len);
+
     public native int sodium_base64_encoded_len(int binLen, int variant);
+
     public native int sodium_compare(byte[] b1, byte[] b2, int len);
 
 
@@ -79,10 +88,10 @@ public abstract class Sodium {
                                      Pointer hexEnd);
 
     public native String sodium_bin2base64(byte[] b64,
-                                          int b64MaxLen,
-                                          byte[] bin,
-                                          int binLen,
-                                          int variant);
+                                           int b64MaxLen,
+                                           byte[] bin,
+                                           int binLen,
+                                           int variant);
 
     public native int sodium_base642bin(byte[] bin,
                                         int binMaxLen,
@@ -98,39 +107,41 @@ public abstract class Sodium {
     public native String sodium_bin2ip(byte[] ip, int ipMaxLen, byte[] bin);
 
 
-
-    //// -------------------------------------------|
-    //// SECURE MEMORY
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / SECURE MEMORY
+    /// / -------------------------------------------|
 
     public native void sodium_memzero(byte[] pnt, int len);
+
     public native int sodium_mlock(byte[] addr, int len);
+
     public native int sodium_munlock(byte[] addr, int len);
+
     public native Pointer sodium_malloc(int size);
+
     public native Pointer sodium_allocarray(int count, int size);
+
     public native void sodium_free(Pointer p);
+
     public native int sodium_mprotect_noaccess(Pointer ptr);
+
     public native int sodium_mprotect_readonly(Pointer ptr);
+
     public native int sodium_mprotect_readwrite(Pointer ptr);
 
 
-
-
-
-    //// -------------------------------------------|
-    //// PADDING
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / PADDING
+    /// / -------------------------------------------|
 
     public native int sodium_pad(IntByReference paddedBuffLen, Pointer buf, int unpaddedBufLen, int blockSize, int maxBufLen);
 
     public native int sodium_unpad(IntByReference unPaddedBuffLen, Pointer buf, int paddedBufLen, int blockSize);
 
 
-
-
-    //// -------------------------------------------|
-    //// RANDOM
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / RANDOM
+    /// / -------------------------------------------|
 
     public native long randombytes_random();
 
@@ -141,38 +152,33 @@ public abstract class Sodium {
     public native void randombytes_buf_deterministic(byte[] buffer, int size, byte[] seed);
 
 
-
-
-
-    //// -------------------------------------------|
-    //// PASSWORD HASHING
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / PASSWORD HASHING
+    /// / -------------------------------------------|
 
     public native int crypto_pwhash(byte[] outputHash,
-                                 long outputHashLen,
-                                 byte[] password,
-                                 long passwordLen,
-                                 byte[] salt,
-                                 long opsLimit,
-                                 NativeLong memLimit,
-                                 int alg);
+                                    long outputHashLen,
+                                    byte[] password,
+                                    long passwordLen,
+                                    byte[] salt,
+                                    long opsLimit,
+                                    NativeLong memLimit,
+                                    int alg);
 
     public native int crypto_pwhash_str(byte[] outputStr,
-                                     byte[] password,
-                                     long passwordLen,
-                                     long opsLimit,
-                                     NativeLong memLimit);
+                                        byte[] password,
+                                        long passwordLen,
+                                        long opsLimit,
+                                        NativeLong memLimit);
 
     public native int crypto_pwhash_str_verify(byte[] hash, byte[] password, long passwordLen);
 
     public native int crypto_pwhash_str_needs_rehash(byte[] hash, long opsLimit, NativeLong memLimit);
 
 
-
-
-    //// -------------------------------------------|
-    //// HASHING
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / HASHING
+    /// / -------------------------------------------|
 
     public native int crypto_hash_sha256(byte[] out, byte[] in, long inLen);
 
@@ -197,27 +203,22 @@ public abstract class Sodium {
     public native int crypto_hash_sha512_final(Hash.State512 state, byte[] out);
 
 
-
-
-    //// -------------------------------------------|
-    //// KEY DERIVATION FUNCTIONS
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / KEY DERIVATION FUNCTIONS
+    /// / -------------------------------------------|
 
     public native void crypto_kdf_keygen(byte[] masterKey);
 
     public native int crypto_kdf_derive_from_key(byte[] subkey,
-                                          int subkeyLen,
-                                          long subkeyId,
-                                          byte[] context,
-                                          byte[] masterKey);
+                                                 int subkeyLen,
+                                                 long subkeyId,
+                                                 byte[] context,
+                                                 byte[] masterKey);
 
 
-
-
-
-    //// -------------------------------------------|
-    //// KEY EXCHANGE
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / KEY EXCHANGE
+    /// / -------------------------------------------|
 
     public native int crypto_kx_keypair(byte[] publicKey, byte[] secretKey);
 
@@ -240,10 +241,9 @@ public abstract class Sodium {
     );
 
 
-
-    //// -------------------------------------------|
-    //// KEY ENCAPSULATION
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / KEY ENCAPSULATION
+    /// / -------------------------------------------|
 
     public native int crypto_kem_seed_keypair(byte[] publicKey, byte[] secretKey, byte[] seed);
 
@@ -269,72 +269,70 @@ public abstract class Sodium {
     );
 
 
-
-    //// -------------------------------------------|
-    //// SECRET BOX
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / SECRET BOX
+    /// / -------------------------------------------|
 
     public native void crypto_secretbox_keygen(byte[] key);
 
 
     public native int crypto_secretbox_easy(byte[] cipherText,
-                                     byte[] message,
-                                     long messageLen,
-                                     byte[] nonce,
-                                     byte[] key);
+                                            byte[] message,
+                                            long messageLen,
+                                            byte[] nonce,
+                                            byte[] key);
 
     public native int crypto_secretbox_open_easy(byte[] message,
-                                          byte[] cipherText,
-                                          long cipherTextLen,
-                                          byte[] nonce,
-                                          byte[] key);
+                                                 byte[] cipherText,
+                                                 long cipherTextLen,
+                                                 byte[] nonce,
+                                                 byte[] key);
 
     public native int crypto_secretbox_detached(byte[] cipherText,
-                                         byte[] mac,
-                                         byte[] message,
-                                         long messageLen,
-                                         byte[] nonce,
-                                         byte[] key);
+                                                byte[] mac,
+                                                byte[] message,
+                                                long messageLen,
+                                                byte[] nonce,
+                                                byte[] key);
 
     public native int crypto_secretbox_open_detached(byte[] message,
-                                              byte[] cipherText,
-                                              byte[] mac,
-                                              long cipherTextLen,
-                                              byte[] nonce,
-                                              byte[] key);
+                                                     byte[] cipherText,
+                                                     byte[] mac,
+                                                     long cipherTextLen,
+                                                     byte[] nonce,
+                                                     byte[] key);
 
 
     public native int crypto_secretbox_xchacha20poly1305_easy(byte[] cipherText,
-                                     byte[] message,
-                                     long messageLen,
-                                     byte[] nonce,
-                                     byte[] key);
+                                                              byte[] message,
+                                                              long messageLen,
+                                                              byte[] nonce,
+                                                              byte[] key);
 
     public native int crypto_secretbox_xchacha20poly1305_open_easy(byte[] message,
-                                          byte[] cipherText,
-                                          long cipherTextLen,
-                                          byte[] nonce,
-                                          byte[] key);
+                                                                   byte[] cipherText,
+                                                                   long cipherTextLen,
+                                                                   byte[] nonce,
+                                                                   byte[] key);
 
     public native int crypto_secretbox_xchacha20poly1305_detached(byte[] cipherText,
-                                         byte[] mac,
-                                         byte[] message,
-                                         long messageLen,
-                                         byte[] nonce,
-                                         byte[] key);
+                                                                  byte[] mac,
+                                                                  byte[] message,
+                                                                  long messageLen,
+                                                                  byte[] nonce,
+                                                                  byte[] key);
 
     public native int crypto_secretbox_xchacha20poly1305_open_detached(byte[] message,
-                                              byte[] cipherText,
-                                              byte[] mac,
-                                              long cipherTextLen,
-                                              byte[] nonce,
-                                              byte[] key);
+                                                                       byte[] cipherText,
+                                                                       byte[] mac,
+                                                                       long cipherTextLen,
+                                                                       byte[] nonce,
+                                                                       byte[] key);
 
 
-
-    //// -------------------------------------------|
-    //// CRYPTO BOX
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / CRYPTO BOX
+    /// / -------------------------------------------|
 
     public native int crypto_box_keypair(byte[] publicKey, byte[] secretKey);
 
@@ -342,12 +340,12 @@ public abstract class Sodium {
 
 
     public native int crypto_box_easy(
-        byte[] cipherText,
-        byte[] message,
-        long messageLen,
-        byte[] nonce,
-        byte[] publicKey,
-        byte[] secretKey
+            byte[] cipherText,
+            byte[] message,
+            long messageLen,
+            byte[] nonce,
+            byte[] publicKey,
+            byte[] secretKey
     );
 
     public native int crypto_box_open_easy(
@@ -360,30 +358,30 @@ public abstract class Sodium {
     );
 
     public native int crypto_box_detached(byte[] cipherText,
-                                   byte[] mac,
-                                   byte[] message,
-                                   long messageLen,
-                                   byte[] nonce,
-                                   byte[] publicKey,
-                                   byte[] secretKey);
+                                          byte[] mac,
+                                          byte[] message,
+                                          long messageLen,
+                                          byte[] nonce,
+                                          byte[] publicKey,
+                                          byte[] secretKey);
 
     public native int crypto_box_open_detached(byte[] message,
-                                        byte[] cipherText,
-                                        byte[] mac,
-                                        long cipherTextLen,
-                                        byte[] nonce,
-                                        byte[] publicKey,
-                                        byte[] secretKey);
+                                               byte[] cipherText,
+                                               byte[] mac,
+                                               long cipherTextLen,
+                                               byte[] nonce,
+                                               byte[] publicKey,
+                                               byte[] secretKey);
 
     public native int crypto_box_beforenm(byte[] k, byte[] publicKey, byte[] secretKey);
 
 
     public native int crypto_box_easy_afternm(
-        byte[] cipherText,
-        byte[] message,
-        long messageLen,
-        byte[] nonce,
-        byte[] key
+            byte[] cipherText,
+            byte[] message,
+            long messageLen,
+            byte[] nonce,
+            byte[] key
     );
 
     public native int crypto_box_open_easy_afternm(
@@ -402,20 +400,20 @@ public abstract class Sodium {
     );
 
     public native int crypto_box_open_detached_afternm(byte[] message,
-                                        byte[] cipherText,
-                                        byte[] mac,
-                                        long cipherTextLen,
-                                        byte[] nonce,
-                                        byte[] key);
+                                                       byte[] cipherText,
+                                                       byte[] mac,
+                                                       long cipherTextLen,
+                                                       byte[] nonce,
+                                                       byte[] key);
 
 
     public native int crypto_box_seal(byte[] cipher, byte[] message, long messageLen, byte[] publicKey);
 
     public native int crypto_box_seal_open(byte[] m,
-                                    byte[] cipher,
-                                    long cipherLen,
-                                    byte[] publicKey,
-                                    byte[] secretKey);
+                                           byte[] cipher,
+                                           long cipherLen,
+                                           byte[] publicKey,
+                                           byte[] secretKey);
 
     // curve25519xchacha20poly1305
 
@@ -425,12 +423,12 @@ public abstract class Sodium {
 
 
     public native int crypto_box_curve25519xchacha20poly1305_easy(
-        byte[] cipherText,
-        byte[] message,
-        long messageLen,
-        byte[] nonce,
-        byte[] publicKey,
-        byte[] secretKey
+            byte[] cipherText,
+            byte[] message,
+            long messageLen,
+            byte[] nonce,
+            byte[] publicKey,
+            byte[] secretKey
     );
 
     public native int crypto_box_curve25519xchacha20poly1305_open_easy(
@@ -443,30 +441,30 @@ public abstract class Sodium {
     );
 
     public native int crypto_box_curve25519xchacha20poly1305_detached(byte[] cipherText,
-                                   byte[] mac,
-                                   byte[] message,
-                                   long messageLen,
-                                   byte[] nonce,
-                                   byte[] publicKey,
-                                   byte[] secretKey);
+                                                                      byte[] mac,
+                                                                      byte[] message,
+                                                                      long messageLen,
+                                                                      byte[] nonce,
+                                                                      byte[] publicKey,
+                                                                      byte[] secretKey);
 
     public native int crypto_box_curve25519xchacha20poly1305_open_detached(byte[] message,
-                                        byte[] cipherText,
-                                        byte[] mac,
-                                        long cipherTextLen,
-                                        byte[] nonce,
-                                        byte[] publicKey,
-                                        byte[] secretKey);
+                                                                           byte[] cipherText,
+                                                                           byte[] mac,
+                                                                           long cipherTextLen,
+                                                                           byte[] nonce,
+                                                                           byte[] publicKey,
+                                                                           byte[] secretKey);
 
     public native int crypto_box_curve25519xchacha20poly1305_beforenm(byte[] k, byte[] publicKey, byte[] secretKey);
 
 
     public native int crypto_box_curve25519xchacha20poly1305_easy_afternm(
-        byte[] cipherText,
-        byte[] message,
-        long messageLen,
-        byte[] nonce,
-        byte[] key
+            byte[] cipherText,
+            byte[] message,
+            long messageLen,
+            byte[] nonce,
+            byte[] key
     );
 
     public native int crypto_box_curve25519xchacha20poly1305_open_easy_afternm(
@@ -485,27 +483,25 @@ public abstract class Sodium {
     );
 
     public native int crypto_box_curve25519xchacha20poly1305_open_detached_afternm(byte[] message,
-                                        byte[] cipherText,
-                                        byte[] mac,
-                                        long cipherTextLen,
-                                        byte[] nonce,
-                                        byte[] key);
+                                                                                   byte[] cipherText,
+                                                                                   byte[] mac,
+                                                                                   long cipherTextLen,
+                                                                                   byte[] nonce,
+                                                                                   byte[] key);
 
 
     public native int crypto_box_curve25519xchacha20poly1305_seal(byte[] cipher, byte[] message, long messageLen, byte[] publicKey);
 
     public native int crypto_box_curve25519xchacha20poly1305_seal_open(byte[] m,
-                                    byte[] cipher,
-                                    long cipherLen,
-                                    byte[] publicKey,
-                                    byte[] secretKey);
+                                                                       byte[] cipher,
+                                                                       long cipherLen,
+                                                                       byte[] publicKey,
+                                                                       byte[] secretKey);
 
 
-
-
-    //// -------------------------------------------|
-    //// CRYPTO SIGN
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / CRYPTO SIGN
+    /// / -------------------------------------------|
 
     public native int crypto_sign_init(Sign.StateCryptoSign state);
 
@@ -562,10 +558,9 @@ public abstract class Sodium {
     public native int crypto_sign_ed25519_sk_to_pk(byte[] ed25519PublicKey, byte[] ed25519SecretKey);
 
 
-
-    //// -------------------------------------------|
-    //// SECRET STREAM
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / SECRET STREAM
+    /// / -------------------------------------------|
 
     public native void crypto_secretstream_xchacha20poly1305_keygen(byte[] key);
 
@@ -583,7 +578,7 @@ public abstract class Sodium {
             long messageLen,
             byte[] additionalData,
             long additionalDataLen,
-            byte  tag
+            byte tag
     );
 
     public native int crypto_secretstream_xchacha20poly1305_init_pull(
@@ -606,20 +601,25 @@ public abstract class Sodium {
     public native void crypto_secretstream_xchacha20poly1305_rekey(SecretStream.State state);
 
     public native int crypto_secretstream_xchacha20poly1305_abytes();
+
     public native int crypto_secretstream_xchacha20poly1305_headerbytes();
+
     public native int crypto_secretstream_xchacha20poly1305_keybytes();
+
     public native int crypto_secretstream_xchacha20poly1305_messagebytes_max();
 
     public native byte crypto_secretstream_xchacha20poly1305_tag_message();
+
     public native byte crypto_secretstream_xchacha20poly1305_tag_push();
+
     public native byte crypto_secretstream_xchacha20poly1305_tag_rekey();
+
     public native byte crypto_secretstream_xchacha20poly1305_tag_final();
 
 
-
-    //// -------------------------------------------|
-    //// STREAM
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / STREAM
+    /// / -------------------------------------------|
 
 
     public native void crypto_stream_chacha20_keygen(byte[] key);
@@ -706,7 +706,6 @@ public abstract class Sodium {
     );
 
 
-
     // XSalsa20
 
     public native void crypto_stream_xsalsa20_keygen(byte[] key);
@@ -755,21 +754,18 @@ public abstract class Sodium {
     );
 
 
-
-
-
-    //// -------------------------------------------|
-    //// DIFFIE HELLMAN
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / DIFFIE HELLMAN
+    /// / -------------------------------------------|
 
     public native int crypto_scalarmult_base(byte[] publicKey, byte[] secretKey);
 
     public native int crypto_scalarmult(byte[] shared, byte[] secretKey, byte[] publicKey);
 
 
-    //// -------------------------------------------|
-    //// CRYPTO AUTH
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / CRYPTO AUTH
+    /// / -------------------------------------------|
 
     public native int crypto_auth(byte[] tag, byte[] in, long inLen, byte[] key);
 
@@ -810,7 +806,6 @@ public abstract class Sodium {
             Auth.StateHMAC256 state,
             byte[] out
     );
-
 
 
     public native void crypto_auth_hmacsha512256_keygen(byte[] key);
@@ -880,21 +875,18 @@ public abstract class Sodium {
             byte[] out
     );
 
-    //// -------------------------------------------|
-    //// SHORT HASH
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / SHORT HASH
+    /// / -------------------------------------------|
 
     public native int crypto_shorthash(byte[] out, byte[] in, long inLen, byte[] key);
 
     public native void crypto_shorthash_keygen(byte[] key);
 
 
-
-
-
-    //// -------------------------------------------|
-    //// GENERIC HASH
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / GENERIC HASH
+    /// / -------------------------------------------|
 
     public native void crypto_generichash_keygen(byte[] k);
 
@@ -905,13 +897,13 @@ public abstract class Sodium {
     );
 
     public native int crypto_generichash_init(Pointer state,
-                                       byte[] key,
-                                       int keyLength,
-                                       int outLen);
+                                              byte[] key,
+                                              int keyLength,
+                                              int outLen);
 
     public native int crypto_generichash_update(Pointer state,
-                                         byte[] in,
-                                         long inLen);
+                                                byte[] in,
+                                                long inLen);
 
     public native int crypto_generichash_final(Pointer state, byte[] out, int outLen);
 
@@ -935,10 +927,9 @@ public abstract class Sodium {
                                             byte[] c);
 
 
-
-    //// -------------------------------------------|
-    //// AEAD
-    //// -------------------------------------------|
+    /// / -------------------------------------------|
+    /// / AEAD
+    /// / -------------------------------------------|
 
     public native void crypto_aead_chacha20poly1305_keygen(byte[] key);
 
@@ -1128,16 +1119,16 @@ public abstract class Sodium {
     );
 
     public native int crypto_aead_aes256gcm_encrypt_detached(
-        byte[] cipher,
-        byte[] mac,
-        long[] macLenAddress,
-        byte[] message,
-        long messageLen,
-        byte[] additionalData,
-        long additionalDataLen,
-        byte[] nSec,
-        byte[] nPub,
-        byte[] key
+            byte[] cipher,
+            byte[] mac,
+            long[] macLenAddress,
+            byte[] message,
+            long messageLen,
+            byte[] additionalData,
+            long additionalDataLen,
+            byte[] nSec,
+            byte[] nPub,
+            byte[] key
     );
 
     public native int crypto_aead_aes256gcm_decrypt_detached(
@@ -1151,7 +1142,6 @@ public abstract class Sodium {
             byte[] nPub,
             byte[] key
     );
-
 
 
     public native int crypto_aead_aes256gcm_beforenm(
@@ -1211,6 +1201,31 @@ public abstract class Sodium {
 
     public native int crypto_aead_aes256gcm_is_available();
 
+    // IPCrypt
+
+    public native void crypto_ipcrypt_keygen(byte[] k);
+
+    public native void crypto_ipcrypt_nd_keygen(byte[] k);
+
+    public native void crypto_ipcrypt_ndx_keygen(byte[] k);
+
+    public native void crypto_ipcrypt_pfx_keygen(byte[] k);
+
+    public native void crypto_ipcrypt_encrypt(byte[] out, byte[] in, byte[] k);
+
+    public native void crypto_ipcrypt_decrypt(byte[] out, byte[] in, byte[] k);
+
+    public native void crypto_ipcrypt_nd_encrypt(byte[] out, byte[] in, byte[] t, byte[] k);
+
+    public native void crypto_ipcrypt_nd_decrypt(byte[] out, byte[] in, byte[] k);
+
+    public native void crypto_ipcrypt_ndx_encrypt(byte[] out, byte[] in, byte[] t, byte[] k);
+
+    public native void crypto_ipcrypt_ndx_decrypt(byte[] out, byte[] in, byte[] k);
+
+    public native void crypto_ipcrypt_pfx_encrypt(byte[] out, byte[] in, byte[] k);
+
+    public native void crypto_ipcrypt_pfx_decrypt(byte[] out, byte[] in, byte[] k);
 
     // Ristretto255
 
