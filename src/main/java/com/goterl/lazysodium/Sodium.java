@@ -926,6 +926,49 @@ public abstract class Sodium {
                                             byte[] k,
                                             byte[] c);
 
+    /// / -------------------------------------------|
+    /// / XOF
+    /// / -------------------------------------------|
+
+    public native int crypto_xof_shake128(byte[] out, int outlen, byte[] in, long inLen);
+
+    public native int crypto_xof_shake128_init(Pointer state);
+
+    public native int crypto_xof_shake128_init_with_domain(Pointer state, byte domain);
+
+    public native int crypto_xof_shake128_update(Pointer state, byte[] in, long inLen);
+
+    public native int crypto_xof_shake128_squeeze(Pointer state, byte[] out, int outLen);
+
+    public native int crypto_xof_shake256(byte[] out, int outlen, byte[] in, long inLen);
+
+    public native int crypto_xof_shake256_init(Pointer state);
+
+    public native int crypto_xof_shake256_init_with_domain(Pointer state, byte domain);
+
+    public native int crypto_xof_shake256_update(Pointer state, byte[] in, long inLen);
+
+    public native int crypto_xof_shake256_squeeze(Pointer state, byte[] out, int outLen);
+
+    public native int crypto_xof_turboshake128(byte[] out, int outlen, byte[] in, long inLen);
+
+    public native int crypto_xof_turboshake128_init(Pointer state);
+
+    public native int crypto_xof_turboshake128_init_with_domain(Pointer state, byte domain);
+
+    public native int crypto_xof_turboshake128_update(Pointer state, byte[] in, long inLen);
+
+    public native int crypto_xof_turboshake128_squeeze(Pointer state, byte[] out, int outLen);
+
+    public native int crypto_xof_turboshake256(byte[] out, int outlen, byte[] in, long inLen);
+
+    public native int crypto_xof_turboshake256_init(Pointer state);
+
+    public native int crypto_xof_turboshake256_init_with_domain(Pointer state, byte domain);
+
+    public native int crypto_xof_turboshake256_update(Pointer state, byte[] in, long inLen);
+
+    public native int crypto_xof_turboshake256_squeeze(Pointer state, byte[] out, int outLen);
 
     /// / -------------------------------------------|
     /// / AEAD

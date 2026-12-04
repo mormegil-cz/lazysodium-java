@@ -33,6 +33,7 @@ import com.goterl.lazysodium.interfaces.SecureMemory;
 import com.goterl.lazysodium.interfaces.ShortHash;
 import com.goterl.lazysodium.interfaces.Sign;
 import com.goterl.lazysodium.interfaces.Stream;
+import com.goterl.lazysodium.interfaces.XOF;
 import com.goterl.lazysodium.utils.BaseChecker;
 import com.goterl.lazysodium.utils.DetachedDecrypt;
 import com.goterl.lazysodium.utils.DetachedEncrypt;
@@ -57,6 +58,7 @@ public abstract class LazySodium implements
         AEAD.Native, AEAD.Lazy,
         GenericHash.Native, GenericHash.Lazy,
         ShortHash.Native, ShortHash.Lazy,
+        XOF.Native, XOF.Lazy,
         SecureMemory.Native, SecureMemory.Lazy,
         Auth.Native, Auth.Lazy,
         SecretStream.Native, SecretStream.Lazy,
@@ -2679,6 +2681,223 @@ public abstract class LazySodium implements
         return messageEncoder.encode(hash);
     }
 
+    /// / -------------------------------------------|
+    /// / XOF
+    /// / -------------------------------------------|
+
+    @Override
+    public boolean cryptoXofShake128(byte[] out, byte[] in) {
+        return successful(getSodium().crypto_xof_shake128(out, out.length, in, in.length));
+    }
+
+    @Override
+    public XOF.Shake128State cryptoXofShake128Init() {
+        final XOF.Shake128State state = new XOF.Shake128State();
+        if (!successful(getSodium().crypto_xof_shake128_init(state.getPointer()))) {
+            state.close();
+            return null;
+        }
+        return state;
+    }
+
+    @Override
+    public XOF.Shake128State cryptoXofShake128InitWithDomain(byte domain) {
+        final XOF.Shake128State state = new XOF.Shake128State();
+        if (!successful(getSodium().crypto_xof_shake128_init_with_domain(state.getPointer(), domain))) {
+            state.close();
+            return null;
+        }
+        return state;
+    }
+
+    @Override
+    public boolean cryptoXofShake128Update(XOF.Shake128State state, byte[] in) {
+        return successful(getSodium().crypto_xof_shake128_update(state.getPointer(), in, in.length));
+    }
+
+    @Override
+    public boolean cryptoXofShake128Squeeze(XOF.Shake128State state, byte[] out) {
+        return successful(getSodium().crypto_xof_shake128_squeeze(state.getPointer(), out, out.length));
+    }
+
+    @Override
+    public boolean cryptoXofShake256(byte[] out, byte[] in) {
+        return successful(getSodium().crypto_xof_shake256(out, out.length, in, in.length));
+    }
+
+    @Override
+    public XOF.Shake256State cryptoXofShake256Init() {
+        final XOF.Shake256State state = new XOF.Shake256State();
+        if (!successful(getSodium().crypto_xof_shake256_init(state.getPointer()))) {
+            state.close();
+            return null;
+        }
+        return state;
+    }
+
+    @Override
+    public XOF.Shake256State cryptoXofShake256InitWithDomain(byte domain) {
+        final XOF.Shake256State state = new XOF.Shake256State();
+        if (!successful(getSodium().crypto_xof_shake256_init_with_domain(state.getPointer(), domain))) {
+            state.close();
+            return null;
+        }
+        return state;
+    }
+
+    @Override
+    public boolean cryptoXofShake256Update(XOF.Shake256State state, byte[] in) {
+        return successful(getSodium().crypto_xof_shake256_update(state.getPointer(), in, in.length));
+    }
+
+    @Override
+    public boolean cryptoXofShake256Squeeze(XOF.Shake256State state, byte[] out) {
+        return successful(getSodium().crypto_xof_shake256_squeeze(state.getPointer(), out, out.length));
+    }
+
+    @Override
+    public boolean cryptoXofTurboShake128(byte[] out, byte[] in) {
+        return successful(getSodium().crypto_xof_turboshake128(out, out.length, in, in.length));
+    }
+
+    @Override
+    public XOF.TurboShake128State cryptoXofTurboShake128Init() {
+        final XOF.TurboShake128State state = new XOF.TurboShake128State();
+        if (!successful(getSodium().crypto_xof_turboshake128_init(state.getPointer()))) {
+            state.close();
+            return null;
+        }
+        return state;
+    }
+
+    @Override
+    public XOF.TurboShake128State cryptoXofTurboShake128InitWithDomain(byte domain) {
+        final XOF.TurboShake128State state = new XOF.TurboShake128State();
+        if (!successful(getSodium().crypto_xof_turboshake128_init_with_domain(state.getPointer(), domain))) {
+            state.close();
+            return null;
+        }
+        return state;
+    }
+
+    @Override
+    public boolean cryptoXofTurboShake128Update(XOF.TurboShake128State state, byte[] in) {
+        return successful(getSodium().crypto_xof_turboshake128_update(state.getPointer(), in, in.length));
+    }
+
+    @Override
+    public boolean cryptoXofTurboShake128Squeeze(XOF.TurboShake128State state, byte[] out) {
+        return successful(getSodium().crypto_xof_turboshake128_squeeze(state.getPointer(), out, out.length));
+    }
+
+    @Override
+    public boolean cryptoXofTurboShake256(byte[] out, byte[] in) {
+        return successful(getSodium().crypto_xof_turboshake256(out, out.length, in, in.length));
+    }
+
+    @Override
+    public XOF.TurboShake256State cryptoXofTurboShake256Init() {
+        final XOF.TurboShake256State state = new XOF.TurboShake256State();
+        if (!successful(getSodium().crypto_xof_turboshake256_init(state.getPointer()))) {
+            state.close();
+            return null;
+        }
+        return state;
+    }
+
+    @Override
+    public XOF.TurboShake256State cryptoXofTurboShake256InitWithDomain(byte domain) {
+        final XOF.TurboShake256State state = new XOF.TurboShake256State();
+        if (!successful(getSodium().crypto_xof_turboshake256_init_with_domain(state.getPointer(), domain))) {
+            state.close();
+            return null;
+        }
+        return state;
+    }
+
+    @Override
+    public boolean cryptoXofTurboShake256Update(XOF.TurboShake256State state, byte[] in) {
+        return successful(getSodium().crypto_xof_turboshake256_update(state.getPointer(), in, in.length));
+    }
+
+    @Override
+    public boolean cryptoXofTurboShake256Squeeze(XOF.TurboShake256State state, byte[] out) {
+        return successful(getSodium().crypto_xof_turboshake256_squeeze(state.getPointer(), out, out.length));
+    }
+
+    // - Lazy
+
+    @Override
+    public byte[] cryptoXofShake128(byte[] in, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoXofShake128(out, in)) {
+            throw new SodiumException("Shake failed");
+        }
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoXofShake128Squeeze(XOF.Shake128State state, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoXofShake128Squeeze(state, out)) {
+            throw new SodiumException("Squeeze failed");
+        }
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoXofShake256(byte[] in, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoXofShake256(out, in)) {
+            throw new SodiumException("Shake failed");
+        }
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoXofShake256Squeeze(XOF.Shake256State state, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoXofShake256Squeeze(state, out)) {
+            throw new SodiumException("Squeeze failed");
+        }
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoXofTurboShake128(byte[] in, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoXofTurboShake128(out, in)) {
+            throw new SodiumException("Shake failed");
+        }
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoXofTurboShake128Squeeze(XOF.TurboShake128State state, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoXofTurboShake128Squeeze(state, out)) {
+            throw new SodiumException("Squeeze failed");
+        }
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoXofTurboShake256(byte[] in, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoXofTurboShake256(out, in)) {
+            throw new SodiumException("Shake failed");
+        }
+        return out;
+    }
+
+    @Override
+    public byte[] cryptoXofTurboShake256Squeeze(XOF.TurboShake256State state, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoXofTurboShake256Squeeze(state, out)) {
+            throw new SodiumException("Squeeze failed");
+        }
+        return out;
+    }
 
     /// / -------------------------------------------|
     /// / AEAD
