@@ -18,6 +18,9 @@ import com.sun.jna.NativeLong;
 import com.sun.jna.Pointer;
 import com.sun.jna.ptr.IntByReference;
 
+/**
+ * The JNI binding to libsodium
+ */
 public abstract class Sodium {
 
     /**
@@ -47,9 +50,9 @@ public abstract class Sodium {
         Sodium.base64Facade = base64Facade;
     }
 
-    /// / -------------------------------------------|
-    /// / HELPERS
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// HELPERS
+    /// -------------------------------------------|
 
 
     public native int sodium_init();
@@ -107,9 +110,9 @@ public abstract class Sodium {
     public native String sodium_bin2ip(byte[] ip, int ipMaxLen, byte[] bin);
 
 
-    /// / -------------------------------------------|
-    /// / SECURE MEMORY
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// SECURE MEMORY
+    /// -------------------------------------------|
 
     public native void sodium_memzero(byte[] pnt, int len);
 
@@ -130,18 +133,18 @@ public abstract class Sodium {
     public native int sodium_mprotect_readwrite(Pointer ptr);
 
 
-    /// / -------------------------------------------|
-    /// / PADDING
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// PADDING
+    /// -------------------------------------------|
 
     public native int sodium_pad(IntByReference paddedBuffLen, Pointer buf, int unpaddedBufLen, int blockSize, int maxBufLen);
 
     public native int sodium_unpad(IntByReference unPaddedBuffLen, Pointer buf, int paddedBufLen, int blockSize);
 
 
-    /// / -------------------------------------------|
-    /// / RANDOM
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// RANDOM
+    /// -------------------------------------------|
 
     public native long randombytes_random();
 
@@ -152,9 +155,9 @@ public abstract class Sodium {
     public native void randombytes_buf_deterministic(byte[] buffer, int size, byte[] seed);
 
 
-    /// / -------------------------------------------|
-    /// / PASSWORD HASHING
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// PASSWORD HASHING
+    /// -------------------------------------------|
 
     public native int crypto_pwhash(byte[] outputHash,
                                     long outputHashLen,
@@ -176,9 +179,9 @@ public abstract class Sodium {
     public native int crypto_pwhash_str_needs_rehash(byte[] hash, long opsLimit, NativeLong memLimit);
 
 
-    /// / -------------------------------------------|
-    /// / HASHING
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// HASHING
+    /// -------------------------------------------|
 
     public native int crypto_hash_sha256(byte[] out, byte[] in, long inLen);
 
@@ -203,9 +206,9 @@ public abstract class Sodium {
     public native int crypto_hash_sha512_final(Hash.State512 state, byte[] out);
 
 
-    /// / -------------------------------------------|
-    /// / KEY DERIVATION FUNCTIONS
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// KEY DERIVATION FUNCTIONS
+    /// -------------------------------------------|
 
     public native void crypto_kdf_keygen(byte[] masterKey);
 
@@ -216,9 +219,9 @@ public abstract class Sodium {
                                                  byte[] masterKey);
 
 
-    /// / -------------------------------------------|
-    /// / KEY EXCHANGE
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// KEY EXCHANGE
+    /// -------------------------------------------|
 
     public native int crypto_kx_keypair(byte[] publicKey, byte[] secretKey);
 
@@ -241,9 +244,9 @@ public abstract class Sodium {
     );
 
 
-    /// / -------------------------------------------|
-    /// / KEY ENCAPSULATION
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// KEY ENCAPSULATION
+    /// -------------------------------------------|
 
     public native int crypto_kem_seed_keypair(byte[] publicKey, byte[] secretKey, byte[] seed);
 
@@ -269,9 +272,9 @@ public abstract class Sodium {
     );
 
 
-    /// / -------------------------------------------|
-    /// / SECRET BOX
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// SECRET BOX
+    /// -------------------------------------------|
 
     public native void crypto_secretbox_keygen(byte[] key);
 
@@ -330,9 +333,9 @@ public abstract class Sodium {
                                                                        byte[] key);
 
 
-    /// / -------------------------------------------|
-    /// / CRYPTO BOX
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// CRYPTO BOX
+    /// -------------------------------------------|
 
     public native int crypto_box_keypair(byte[] publicKey, byte[] secretKey);
 
@@ -499,9 +502,9 @@ public abstract class Sodium {
                                                                        byte[] secretKey);
 
 
-    /// / -------------------------------------------|
-    /// / CRYPTO SIGN
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// CRYPTO SIGN
+    /// -------------------------------------------|
 
     public native int crypto_sign_init(Sign.StateCryptoSign state);
 
@@ -558,9 +561,9 @@ public abstract class Sodium {
     public native int crypto_sign_ed25519_sk_to_pk(byte[] ed25519PublicKey, byte[] ed25519SecretKey);
 
 
-    /// / -------------------------------------------|
-    /// / SECRET STREAM
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// SECRET STREAM
+    /// -------------------------------------------|
 
     public native void crypto_secretstream_xchacha20poly1305_keygen(byte[] key);
 
@@ -617,9 +620,9 @@ public abstract class Sodium {
     public native byte crypto_secretstream_xchacha20poly1305_tag_final();
 
 
-    /// / -------------------------------------------|
-    /// / STREAM
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// STREAM
+    /// -------------------------------------------|
 
 
     public native void crypto_stream_chacha20_keygen(byte[] key);
@@ -754,18 +757,18 @@ public abstract class Sodium {
     );
 
 
-    /// / -------------------------------------------|
-    /// / DIFFIE HELLMAN
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// DIFFIE HELLMAN
+    /// -------------------------------------------|
 
     public native int crypto_scalarmult_base(byte[] publicKey, byte[] secretKey);
 
     public native int crypto_scalarmult(byte[] shared, byte[] secretKey, byte[] publicKey);
 
 
-    /// / -------------------------------------------|
-    /// / CRYPTO AUTH
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// CRYPTO AUTH
+    /// -------------------------------------------|
 
     public native int crypto_auth(byte[] tag, byte[] in, long inLen, byte[] key);
 
@@ -875,18 +878,18 @@ public abstract class Sodium {
             byte[] out
     );
 
-    /// / -------------------------------------------|
-    /// / SHORT HASH
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// SHORT HASH
+    /// -------------------------------------------|
 
     public native int crypto_shorthash(byte[] out, byte[] in, long inLen, byte[] key);
 
     public native void crypto_shorthash_keygen(byte[] key);
 
 
-    /// / -------------------------------------------|
-    /// / GENERIC HASH
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// GENERIC HASH
+    /// -------------------------------------------|
 
     public native void crypto_generichash_keygen(byte[] k);
 
@@ -926,9 +929,9 @@ public abstract class Sodium {
                                             byte[] k,
                                             byte[] c);
 
-    /// / -------------------------------------------|
-    /// / XOF
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// XOF
+    /// -------------------------------------------|
 
     public native int crypto_xof_shake128(byte[] out, int outlen, byte[] in, long inLen);
 
@@ -970,9 +973,9 @@ public abstract class Sodium {
 
     public native int crypto_xof_turboshake256_squeeze(Pointer state, byte[] out, int outLen);
 
-    /// / -------------------------------------------|
-    /// / AEAD
-    /// / -------------------------------------------|
+    /// -------------------------------------------|
+    /// AEAD
+    /// -------------------------------------------|
 
     public native void crypto_aead_chacha20poly1305_keygen(byte[] key);
 
