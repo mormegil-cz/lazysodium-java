@@ -26,7 +26,7 @@ plugins {
 def mavenProps = [
         artifactId : "lazysodium-java",
         groupId    : "cz.mormegil",
-        version    : '6.3.0',
+        version    : '6.3.1-SNAPSHOT',
         description: "Lazysodium (Java) makes it effortless for Java " +
                 "developers to get started with Libsodium's cryptography. " +
                 "(fork of the original library)"
