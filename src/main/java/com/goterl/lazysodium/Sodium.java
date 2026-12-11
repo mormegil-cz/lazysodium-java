@@ -273,6 +273,34 @@ public abstract class Sodium {
 
 
     /// -------------------------------------------|
+    /// HKDF
+    /// -------------------------------------------|
+
+    public native int crypto_kdf_hkdf_sha256_extract(byte[] prk, byte[] salt, int saltLen, byte[] ikm, int ikmLen);
+
+    public native void crypto_kdf_hkdf_sha256_keygen(byte[] prk);
+
+    public native int crypto_kdf_hkdf_sha256_expand(byte[] out, int outLen, byte[] ctx, int ctxLen, byte[] prk);
+
+    public native int crypto_kdf_hkdf_sha256_extract_init(Pointer state, byte[] salt, int saltLen);
+
+    public native int crypto_kdf_hkdf_sha256_extract_update(Pointer state, byte[] ikm, int ikmLen);
+
+    public native int crypto_kdf_hkdf_sha256_extract_final(Pointer state, byte[] prk);
+
+    public native int crypto_kdf_hkdf_sha512_extract(byte[] prk, byte[] salt, int saltLen, byte[] ikm, int ikmLen);
+
+    public native void crypto_kdf_hkdf_sha512_keygen(byte[] prk);
+
+    public native int crypto_kdf_hkdf_sha512_expand(byte[] out, int outLen, byte[] ctx, int ctxLen, byte[] prk);
+
+    public native int crypto_kdf_hkdf_sha512_extract_init(Pointer state, byte[] salt, int saltLen);
+
+    public native int crypto_kdf_hkdf_sha512_extract_update(Pointer state, byte[] ikm, int ikmLen);
+
+    public native int crypto_kdf_hkdf_sha512_extract_final(Pointer state, byte[] prk);
+
+    /// -------------------------------------------|
     /// SECRET BOX
     /// -------------------------------------------|
 

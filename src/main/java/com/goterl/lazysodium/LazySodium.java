@@ -15,6 +15,7 @@ import com.goterl.lazysodium.interfaces.Base;
 import com.goterl.lazysodium.interfaces.Box;
 import com.goterl.lazysodium.interfaces.DiffieHellman;
 import com.goterl.lazysodium.interfaces.GenericHash;
+import com.goterl.lazysodium.interfaces.HKDF;
 import com.goterl.lazysodium.interfaces.Hash;
 import com.goterl.lazysodium.interfaces.Helpers;
 import com.goterl.lazysodium.interfaces.IPCrypt;
@@ -73,6 +74,7 @@ public abstract class LazySodium implements
         KeyExchange.Native, KeyExchange.Lazy,
         KeyDerivation.Native, KeyDerivation.Lazy,
         KeyEncapsulation.Native, KeyEncapsulation.Lazy,
+        HKDF.Native, HKDF.Lazy,
         DiffieHellman.Native, DiffieHellman.Lazy,
         IPCrypt.Native, IPCrypt.Lazy,
         Ristretto255.Native, Ristretto255.Lazy {
@@ -598,6 +600,148 @@ public abstract class LazySodium implements
             throw new SodiumException("Failed to decapsulate");
         }
         return Key.fromBytes(sharedSecret);
+    }
+
+    /// -------------------------------------------|
+    /// HKDF
+    /// -------------------------------------------|
+
+    @Override
+    public boolean cryptoKdfHkdfSha256Extract(byte[] prk, byte[] salt, byte[] ikm) {
+        HKDF.Checker.checkKey256(prk);
+        return successful(getSodium().crypto_kdf_hkdf_sha256_extract(prk, salt, salt == null ? 0 : salt.length, ikm, ikm.length));
+    }
+
+    @Override
+    public void cryptoKdfHkdfSha256Keygen(byte[] prk) {
+        HKDF.Checker.checkKey256(prk);
+        getSodium().crypto_kdf_hkdf_sha256_keygen(prk);
+    }
+
+    @Override
+    public boolean cryptoKdfHkdfSha256Expand(byte[] out, byte[] ctx, byte[] prk) {
+        HKDF.Checker.checkKey256(prk);
+        return successful(getSodium().crypto_kdf_hkdf_sha256_expand(out, out.length, ctx, ctx.length, prk));
+    }
+
+    @Override
+    public boolean cryptoKdfHkdfSha256ExtractInit(HKDF.Sha256State state, byte[] salt) {
+        return successful(getSodium().crypto_kdf_hkdf_sha256_extract_init(state.getPointer(), salt, salt == null ? 0 : salt.length));
+    }
+
+    @Override
+    public boolean cryptoKdfHkdfSha256ExtractUpdate(HKDF.Sha256State state, byte[] ikm) {
+        return successful(getSodium().crypto_kdf_hkdf_sha256_extract_update(state.getPointer(), ikm, ikm.length));
+    }
+
+    @Override
+    public boolean cryptoKdfHkdfSha256ExtractFinal(HKDF.Sha256State state, byte[] prk) {
+        HKDF.Checker.checkKey256(prk);
+        return successful(getSodium().crypto_kdf_hkdf_sha256_extract_final(state.getPointer(), prk));
+    }
+
+    @Override
+    public boolean cryptoKdfHkdfSha512Extract(byte[] prk, byte[] salt, byte[] ikm) {
+        HKDF.Checker.checkKey512(prk);
+        return successful(getSodium().crypto_kdf_hkdf_sha512_extract(prk, salt, salt == null ? 0 : salt.length, ikm, ikm.length));
+    }
+
+    @Override
+    public void cryptoKdfHkdfSha512Keygen(byte[] prk) {
+        HKDF.Checker.checkKey512(prk);
+        getSodium().crypto_kdf_hkdf_sha512_keygen(prk);
+    }
+
+    @Override
+    public boolean cryptoKdfHkdfSha512Expand(byte[] out, byte[] ctx, byte[] prk) {
+        HKDF.Checker.checkKey512(prk);
+        return successful(getSodium().crypto_kdf_hkdf_sha512_expand(out, out.length, ctx, ctx.length, prk));
+    }
+
+    @Override
+    public boolean cryptoKdfHkdfSha512ExtractInit(HKDF.Sha512State state, byte[] salt) {
+        return successful(getSodium().crypto_kdf_hkdf_sha512_extract_init(state.getPointer(), salt, salt == null ? 0 : salt.length));
+    }
+
+    @Override
+    public boolean cryptoKdfHkdfSha512ExtractUpdate(HKDF.Sha512State state, byte[] ikm) {
+        return successful(getSodium().crypto_kdf_hkdf_sha512_extract_update(state.getPointer(), ikm, ikm.length));
+    }
+
+    @Override
+    public boolean cryptoKdfHkdfSha512ExtractFinal(HKDF.Sha512State state, byte[] prk) {
+        HKDF.Checker.checkKey512(prk);
+        return successful(getSodium().crypto_kdf_hkdf_sha512_extract_final(state.getPointer(), prk));
+    }
+
+    // - Lazy functions
+
+    @Override
+    public Key cryptoKdfHkdfSha256Extract(byte[] salt, byte[] ikm) throws SodiumException {
+        final byte[] prk = new byte[HKDF.HKDF_SHA256_KEYBYTES];
+        if (!cryptoKdfHkdfSha256Extract(prk, salt, ikm)) {
+            throw new SodiumException("HKDF failed");
+        }
+        return Key.fromBytes(prk);
+    }
+
+    @Override
+    public Key cryptoKdfHkdfSha256Keygen() {
+        final byte[] prk = new byte[HKDF.HKDF_SHA256_KEYBYTES];
+        cryptoKdfHkdfSha256Keygen(prk);
+        return Key.fromBytes(prk);
+    }
+
+    @Override
+    public Key cryptoKdfHkdfSha256Expand(String ctx, Key prk, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoKdfHkdfSha256Expand(out, ctx.getBytes(StandardCharsets.UTF_8), prk.getAsBytes())) {
+            throw new SodiumException("HKDF failed");
+        }
+        return Key.fromBytes(out);
+    }
+
+    @Override
+    public Key cryptoKdfHkdfSha256ExtractFinal(HKDF.Sha256State state) throws SodiumException {
+        final byte[] prk = new byte[HKDF.HKDF_SHA256_KEYBYTES];
+        if (!cryptoKdfHkdfSha256ExtractFinal(state, prk)) {
+            throw new SodiumException("HKDF failed");
+        }
+        return Key.fromBytes(prk);
+    }
+
+    @Override
+    public Key cryptoKdfHkdfSha512Extract(byte[] salt, byte[] ikm) throws SodiumException {
+        final byte[] prk = new byte[HKDF.HKDF_SHA512_KEYBYTES];
+        if (!cryptoKdfHkdfSha512Extract(prk, salt, ikm)) {
+            throw new SodiumException("HKDF failed");
+        }
+        return Key.fromBytes(prk);
+    }
+
+    @Override
+    public Key cryptoKdfHkdfSha512Keygen() {
+        final byte[] prk = new byte[HKDF.HKDF_SHA512_KEYBYTES];
+        cryptoKdfHkdfSha512Keygen(prk);
+        return Key.fromBytes(prk);
+    }
+
+    @Override
+    public Key cryptoKdfHkdfSha512Expand(String ctx, Key prk, int outLen) throws SodiumException {
+        final byte[] out = new byte[outLen];
+        if (!cryptoKdfHkdfSha512Expand(out, ctx.getBytes(StandardCharsets.UTF_8), prk.getAsBytes())) {
+            throw new SodiumException("HKDF failed");
+        }
+        return Key.fromBytes(out);
+    }
+
+    @Override
+    public Key cryptoKdfHkdfSha512ExtractFinal(HKDF.Sha512State state) throws SodiumException {
+        final byte[] prk = new byte[HKDF.HKDF_SHA512_KEYBYTES];
+        if (!cryptoKdfHkdfSha512ExtractFinal(state, prk)) {
+            throw new SodiumException("HKDF failed");
+        }
+        return Key.fromBytes(prk);
     }
 
     /// -------------------------------------------|
